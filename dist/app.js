@@ -34,15 +34,20 @@ const formats = {
 const list = document.querySelector('#products');
 const status = document.querySelector('#catalog-status');
 const filters = [...document.querySelectorAll('[data-filter]')];
-const dialog = document.querySelector('.flow');
+const flow = document.querySelector('.flow');
 const content = document.querySelector('#flow-content');
 const menu = document.querySelector('#mobile-menu');
 const menuToggle = document.querySelector('.menu-toggle');
+const header = document.querySelector('.site-header');
+const scrollProgress = document.querySelector('.scroll-progress');
+const art = document.querySelector('.hero-visual');
 const money = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' });
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 let selectedProfile = 'company';
 let state;
 let opener;
+let returnY;
+let scrollFrame;
 
 function getProduct(profileKey, formatKey) {
   const profile = productsByProfile[profileKey];
@@ -59,11 +64,14 @@ function renderCatalog(profileKey, announce = true) {
       <div class="product-top"><span class="product-icon ${key}" aria-hidden="true"><i></i></span><span class="product-format">${product.badge}</span></div>
       <h3>${product.name}</h3><p>${product.short}</p>
       <div class="product-meta"><span class="product-price">${product.price}</span><span>· ${product.validity}</span></div>
-      <button type="button" class="button button-dark" data-product="${key}" aria-label="Ver detalhes de ${product.name}">Ver detalhes</button>
+      <button type="button" class="button button-dark" data-product="${key}" aria-controls="painel-certificados" aria-label="Ver detalhes de ${product.name}">Ver detalhes</button>
     </article>`;
   }).join('');
   for (const filter of filters) filter.setAttribute('aria-pressed', String(filter.dataset.filter === profileKey));
-  if (announce) status.textContent = `3 opções de ${productsByProfile[profileKey].label} disponíveis na demonstração.`;
+  if (announce) {
+    status.textContent = `3 opções de ${productsByProfile[profileKey].label} disponíveis na demonstração.`;
+    enter(list);
+  }
 }
 
 function option(action, value, title, description) {
@@ -87,10 +95,14 @@ function orderRows(rows) {
 }
 
 function writeScreen(label, title, body) {
-  content.innerHTML = `<p class="eyebrow"><span></span>${label}</p><h2 id="flow-title" tabindex="-1">${title}</h2>${body}`;
-  if (!dialog.open) dialog.showModal();
-  dialog.scrollTop = 0;
-  content.querySelector('h2').focus({ preventScroll: true });
+  const opening = flow.hidden;
+  content.innerHTML = `<p class="eyebrow"><span></span>${label}</p><h2 id="flow-title">${title}</h2>${body}`;
+  flow.hidden = false;
+  const titleElement = content.querySelector('h2');
+  focusWithoutScroll(titleElement);
+  const titleTop = titleElement.getBoundingClientRect().top;
+  if (opening || titleTop < header.offsetHeight || titleTop > innerHeight * .7) moveTo(flow);
+  enter(content);
 }
 
 function renderGuide() {
@@ -173,8 +185,11 @@ function closeMenu() {
 }
 
 function openFlow(kind, trigger) {
+  returnY = scrollY;
   opener = menu.contains(trigger) ? menuToggle : trigger;
   closeMenu();
+  flow.hidden = true;
+  document.querySelector(`[data-flow-slot="${kind}"]`).append(flow);
   if (kind === 'product') {
     state = { profile: selectedProfile, format: trigger.dataset.product, stage: 'details', origin: 'catalog' };
     renderPurchase();
@@ -186,15 +201,24 @@ function openFlow(kind, trigger) {
   }
 }
 
+function closeFlow(restoreFocus = true) {
+  const target = opener?.isConnected ? opener : filters.find((filter) => filter.dataset.filter === selectedProfile);
+  opener = null;
+  flow.hidden = true;
+  if (!restoreFocus || !target) return;
+  focusWithoutScroll(target);
+  if (header.contains(target)) {
+    scrollPage(returnY);
+  } else {
+    moveTo(target.closest('.product') ?? target);
+  }
+}
+
 const flowActions = {
-  close() { dialog.close(); },
   catalog() {
-    opener = null;
-    dialog.close();
-    const heading = document.querySelector('#catalog-title');
-    heading.setAttribute('tabindex', '-1');
-    heading.focus({ preventScroll: true });
-    document.querySelector('#certificados').scrollIntoView({ block: 'start' });
+    closeFlow(false);
+    focusWithoutScroll(document.querySelector('#catalog-title'));
+    moveTo(document.querySelector('#certificados'));
   },
   guide: renderGuide,
   'guide-profile'(value) { state.profile = value; renderGuide(); },
@@ -210,19 +234,80 @@ const flowActions = {
 };
 
 renderCatalog(selectedProfile, false);
-for (const filter of filters) filter.addEventListener('click', () => renderCatalog(filter.dataset.filter));
+for (const trigger of document.querySelectorAll('[data-open]')) trigger.setAttribute('aria-controls', flow.id);
+for (const filter of filters) filter.addEventListener('click', () => {
+  if (filter.dataset.filter !== selectedProfile) renderCatalog(filter.dataset.filter);
+});
+
+function focusWithoutScroll(element) {
+  if (element.tabIndex < 0 && !element.hasAttribute('tabindex')) element.setAttribute('tabindex', '-1');
+  element.focus({ preventScroll: true });
+}
+
+function cancelPageScroll() {
+  if (scrollFrame === undefined) return;
+  cancelAnimationFrame(scrollFrame);
+  scrollFrame = undefined;
+}
+
+function scrollPage(position) {
+  cancelPageScroll();
+  const start = scrollY;
+  const end = Math.max(0, Math.min(position, document.documentElement.scrollHeight - innerHeight));
+  const distance = end - start;
+  if (reducedMotion.matches || Math.abs(distance) < 3) {
+    window.scrollTo({ top: end, behavior: 'instant' });
+    return;
+  }
+
+  const duration = Math.max(380, Math.min(1040, 275 + Math.abs(distance) * .19));
+  const startedAt = performance.now();
+  const frame = (now) => {
+    const elapsed = Math.max(0, Math.min(1, (now - startedAt) / duration));
+    const eased = elapsed ** 2 * (3 - 2 * elapsed);
+    window.scrollTo({ top: start + distance * eased, behavior: 'instant' });
+    scrollFrame = elapsed < 1 ? requestAnimationFrame(frame) : undefined;
+  };
+  scrollFrame = requestAnimationFrame(frame);
+}
+
+function moveTo(target) {
+  const top = target === document.body ? 0 : scrollY + target.getBoundingClientRect().top - header.offsetHeight - 16;
+  scrollPage(top);
+}
+
+const pageScrollKeys = new Set(['ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', 'Home', 'End', ' ']);
+addEventListener('wheel', cancelPageScroll, { passive: true });
+addEventListener('pointerdown', cancelPageScroll, { passive: true });
+addEventListener('popstate', cancelPageScroll);
 
 document.addEventListener('click', (event) => {
   const trigger = event.target.closest('[data-open], [data-product]');
-  if (trigger) openFlow(trigger.dataset.open ?? 'product', trigger);
+  if (trigger) {
+    openFlow(trigger.dataset.open ?? 'product', trigger);
+    return;
+  }
+  if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
+  const link = event.target.closest('a[href^="#"]');
+  if (!link) return;
+  const hash = link.getAttribute('href');
+  const target = document.getElementById(hash.slice(1));
+  if (!target) return;
+  closeMenu();
+  if (location.hash !== hash) {
+    try { history.pushState(history.state, '', hash); } catch { return; }
+  }
+  event.preventDefault();
+  focusWithoutScroll(document.getElementById(target.getAttribute('aria-labelledby')) ?? target);
+  moveTo(target);
 });
 content.addEventListener('click', (event) => {
   const trigger = event.target.closest('[data-action]');
-  if (trigger) flowActions[trigger.dataset.action](trigger.dataset.value);
+  if (!trigger) return;
+  if (trigger.dataset.action === 'close') closeFlow();
+  else flowActions[trigger.dataset.action](trigger.dataset.value);
 });
-dialog.querySelector('.flow-close').addEventListener('click', () => dialog.close());
-dialog.addEventListener('close', () => { if (!dialog.open) opener?.focus({ preventScroll: true }); });
-dialog.addEventListener('click', (event) => { if (event.target === dialog) dialog.close(); });
+flow.querySelector('.flow-close').addEventListener('click', () => closeFlow());
 
 menuToggle.addEventListener('click', () => {
   if (!menu.hidden) { closeMenu(); return; }
@@ -230,30 +315,26 @@ menuToggle.addEventListener('click', () => {
   menuToggle.setAttribute('aria-expanded', 'true');
   menuToggle.setAttribute('aria-label', 'Fechar menu');
 });
-menu.addEventListener('click', (event) => {
-  const link = event.target.closest('a');
-  if (!link) return;
-  closeMenu();
-  const target = document.querySelector(link.getAttribute('href'));
-  target.setAttribute('tabindex', '-1');
-  target.focus({ preventScroll: true });
-});
 document.addEventListener('keydown', (event) => {
-  if (event.key === 'Escape' && !menu.hidden) { closeMenu(); menuToggle.focus(); }
+  if (pageScrollKeys.has(event.key)) cancelPageScroll();
+  if (event.key !== 'Escape') return;
+  if (!menu.hidden) { closeMenu(); menuToggle.focus(); }
+  else if (!flow.hidden && flow.contains(document.activeElement)) closeFlow();
 });
 matchMedia('(max-width: 760px)').addEventListener('change', closeMenu);
 
-const animated = new Set();
+const animated = new Map();
 function enter(element, delay = 0) {
   if (reducedMotion.matches || !element.animate) return;
-  const motion = element.animate([{ opacity: .83, transform: 'translateY(12px)' },
-    { opacity: 1, transform: 'none' }], { duration: 550, delay, easing: 'cubic-bezier(.18,.65,.24,1)' });
-  animated.add(motion);
-  motion.finished.catch(() => {}).finally(() => animated.delete(motion));
+  animated.get(element)?.cancel();
+  const motion = element.animate([{ opacity: .59, transform: 'translateY(18px)' },
+    { opacity: 1, transform: 'none' }], { duration: 575, delay, fill: 'backwards', easing: 'cubic-bezier(.18,.65,.24,1)' });
+  animated.set(element, motion);
+  motion.finished.catch(() => {}).finally(() => {
+    if (animated.get(element) === motion) animated.delete(element);
+  });
 }
 
-const art = document.querySelector('.hero-visual');
-const header = document.querySelector('.site-header');
 const precisePointer = matchMedia('(hover: hover) and (pointer: fine)');
 let tiltFrame;
 let pointer;
@@ -282,7 +363,9 @@ art.addEventListener('pointerleave', resetTilt);
 precisePointer.addEventListener('change', resetTilt);
 reducedMotion.addEventListener('change', () => {
   resetTilt();
-  if (reducedMotion.matches) for (const motion of animated) motion.cancel();
+  cancelPageScroll();
+  if (reducedMotion.matches) for (const motion of animated.values()) motion.cancel();
+  requestScrollEffects();
 });
 
 if ('IntersectionObserver' in window) {
@@ -295,7 +378,26 @@ if ('IntersectionObserver' in window) {
   }, { threshold: .12 });
   for (const section of document.querySelectorAll('[data-reveal]')) reveals.observe(section);
 }
-function updateHeader() { header.classList.toggle('scrolled', scrollY > 18); }
-addEventListener('scroll', updateHeader, { passive: true });
-updateHeader();
+let effectsFrame;
+let heroDrift;
+function updateScrollEffects() {
+  effectsFrame = undefined;
+  const top = scrollY;
+  const maxScroll = document.documentElement.scrollHeight - innerHeight;
+  const progress = maxScroll > 0 ? top / maxScroll : 0;
+  header.classList.toggle('scrolled', top > 18);
+  scrollProgress.style.transform = `scaleX(${Math.max(0, Math.min(1, progress))})`;
+  const drift = reducedMotion.matches ? 0 : Math.min(top / innerHeight, 1) * 11;
+  if (heroDrift !== drift) {
+    art.style.setProperty('--orbit-drift', `${drift}deg`);
+    heroDrift = drift;
+  }
+}
+function requestScrollEffects() {
+  if (effectsFrame === undefined) effectsFrame = requestAnimationFrame(updateScrollEffects);
+}
+addEventListener('scroll', requestScrollEffects, { passive: true });
+addEventListener('resize', requestScrollEffects);
+if ('ResizeObserver' in window) new ResizeObserver(requestScrollEffects).observe(document.body);
+requestScrollEffects();
 for (const [index, element] of [...document.querySelector('.hero-copy').children].entries()) enter(element, index * 48);

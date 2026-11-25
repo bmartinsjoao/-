@@ -33,6 +33,7 @@
       <a href="#certificados">Certificados</a><a href="#como-funciona">Como funciona</a><a href="#parcerias">Seja parceiro</a><a href="#duvidas">Dúvidas</a>
       <button type="button" class="button button-nav" data-open="renew">Renovar certificado</button>
     </nav>
+    <div class="scroll-progress" aria-hidden="true"></div>
   </header>
 
   <main id="principal">
@@ -68,6 +69,7 @@
         <div class="container hero-foot-inner"><span><i></i> Para pessoas e empresas</span><span><i></i> Emissão remota ou presencial</span><a href="#parcerias">Parcerias para contadores</a></div>
       </div>
     </section>
+    <div data-flow-slot="guide"></div>
 
     <section class="section catalog container" id="certificados" aria-labelledby="catalog-title">
       <div class="section-head" data-reveal>
@@ -78,10 +80,11 @@
         </div>
       </div>
       <p class="sr-only" id="catalog-status" role="status"></p>
-      <div class="products" id="products"></div>
+      <div class="products" id="products" data-reveal></div>
       <noscript><p>Compare as modalidades na seção abaixo. A seleção de produtos e o pedido demonstrativo precisam de JavaScript.</p></noscript>
       <div class="catalog-foot"><p>Modelos, prazos e preços ilustrativos para a demonstração.</p><a href="#comparar">Comparar A1, A3 e nuvem</a></div>
     </section>
+    <div data-flow-slot="product"></div>
 
     <section class="section process" id="como-funciona" aria-labelledby="process-title">
       <div class="container">
@@ -97,7 +100,7 @@
 
     <section class="section container comparison" id="comparar" aria-labelledby="compare-title">
       <div data-reveal><p class="eyebrow eyebrow-light"><span></span> Diferenças na prática</p><h2 id="compare-title">A1, A3 ou em nuvem?</h2><p class="section-intro">A principal diferença é como o certificado é armazenado e acessado. Antes de escolher, verifique a compatibilidade com o sistema em que pretende usá-lo.</p></div>
-      <div class="table-scroll" tabindex="0" aria-label="Tabela de comparação dos certificados">
+      <div class="table-scroll" tabindex="0" aria-label="Tabela de comparação dos certificados" data-reveal>
         <table><thead><tr><th scope="col">Característica</th><th scope="col">A1 em arquivo</th><th scope="col">A3 em mídia física</th><th scope="col">A3 em nuvem</th></tr></thead>
         <tbody><tr><th scope="row">Armazenamento</th><td>Arquivo digital</td><td>Token ou cartão criptográfico</td><td>Ambiente remoto protegido</td></tr>
         <tr><th scope="row">Como usar</th><td>Instale o arquivo no ambiente compatível</td><td>Conecte o token ou use um leitor de cartão</td><td>Autorize o uso pelo aplicativo do provedor</td></tr>
@@ -111,6 +114,7 @@
         <button type="button" class="button button-primary" data-open="partner">Conhecer a parceria</button>
       </div>
     </section>
+    <div data-flow-slot="partner"></div>
 
     <section class="section container faq" id="duvidas" aria-labelledby="faq-title">
       <div data-reveal><p class="eyebrow eyebrow-light"><span></span> Perguntas frequentes</p><h2 id="faq-title">Tire suas dúvidas.</h2><p class="section-intro">Da primeira escolha à renovação.</p><button type="button" class="button button-dark-outline" data-open="renew">Ver opções de renovação</button></div>
@@ -124,6 +128,14 @@
         <details><summary>Troquei de computador. Como continuo usando?</summary><p>Para A1, verifique se tem uma cópia segura do arquivo e a senha de instalação. Para A3, siga as instruções do seu token, cartão ou aplicativo de nuvem. Em caso de perda do arquivo, da mídia ou de acesso, fale com o emissor.</p></details>
       </div>
     </section>
+    <div data-flow-slot="renew"></div>
+
+    <section class="flow" id="painel-certificados" aria-labelledby="flow-title" hidden>
+      <div class="flow-shell">
+        <button type="button" class="flow-close" aria-label="Fechar painel">×</button>
+        <div id="flow-content"><h2 id="flow-title">Escolha um certificado</h2></div>
+      </div>
+    </section>
   </main>
 
   <footer class="site-footer">
@@ -134,11 +146,5 @@
     <div class="container footer-note"><span>Protótipo demonstrativo. Navegação sem cadastro.</span><a href="https://www.gov.br/iti/pt-br/acesso-a-informacao/perguntas-frequentes/certificacao-digital" target="_blank" rel="noopener noreferrer">Informações sobre certificação no ITI</a></div>
   </footer>
 
-  <dialog class="flow" aria-labelledby="flow-title">
-    <div class="flow-shell">
-      <button type="button" class="flow-close" aria-label="Fechar janela">×</button>
-      <div id="flow-content"></div>
-    </div>
-  </dialog>
 </body>
 </html>
