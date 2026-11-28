@@ -1,0 +1,1671 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Entenda, compare e simule a compra de certificados digitais A1, A3 e em nuvem com a JCL Certificação Digital.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#101113">
+  <title>JCL Certificação Digital</title>
+  <script id="preloader-boot">
+    document.documentElement.classList.add('preloading');
+    window.jclPreloadStarted = performance.now();
+    // If the main script fails, never leave the page covered by the loader.
+    setTimeout(() => document.documentElement.classList.remove('preloading'), 8500);
+  </script>
+  <style>
+:root {
+  color-scheme: dark;
+  --surface: #1a1c20;
+  --ink: #f0f1f3;
+  --body: #aeb4be;
+  --green: #b4eda2;
+  --green-dark: #8dcb7a;
+  --paper: #101113;
+  --line: #353840;
+  --radius: 22px;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  font-synthesis: none;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 96px; }
+html.preloading { overflow: hidden; }
+body { margin: 0; color: var(--ink); background: var(--paper); font-size: 1rem; line-height: 1.55; }
+button, a { -webkit-tap-highlight-color: transparent; }
+button { font: inherit; cursor: pointer; }
+a { color: inherit; }
+button, input { accent-color: var(--green-dark); }
+[hidden] { display: none !important; }
+:focus-visible { outline: 2px solid var(--green); outline-offset: 4px; }
+h1, h2, h3, p { margin: 0; }
+h1, h2, h3 { line-height: 1.08; }
+.container { width: min(100% - 104px, 1280px); margin-inline: auto; }
+.section { padding-block: clamp(64px, 8vw, 108px); }
+.sr-only, .skip-link:not(:focus) { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.skip-link { position: fixed; z-index: 20; inset: 10px auto auto 10px; padding: 12px; background: var(--surface); color: var(--ink); border-radius: 8px; }
+
+.site-preloader { display: none; position: fixed; z-index: 1000; inset: 0; width: 100%; min-height: 100dvh; padding: 26px; place-items: center; color: #f3f6f1; background: #050605; opacity: 1; transition: opacity .48s ease; }
+html.preloading .site-preloader { display: grid; }
+.site-preloader.is-exiting { opacity: 0; pointer-events: none; }
+.preloader-content { display: flex; flex-direction: column; align-items: center; width: min(100%, 620px); transform: translateY(-3vh); }
+.preloader-brand { display: flex; justify-content: center; align-items: center; perspective: 950px; font-family: Georgia, 'Times New Roman', serif; font-size: clamp(5.75rem, 18vw, 15rem); font-weight: 700; line-height: 1; user-select: none; }
+.preloader-letter { position: relative; display: inline-block; width: .7em; height: 1.12em; transform-style: preserve-3d; animation: preloader-letter-swap 2.6s cubic-bezier(.32,.05,.19,1) infinite; animation-delay: calc(var(--letter) * .11s); }
+.preloader-letter-j { width: .57em; }
+.preloader-letter-c { width: .76em; }
+.preloader-letter-l { width: .6em; }
+.preloader-face { position: absolute; inset: 0; display: grid; place-items: center; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.preloader-front { transform: translateZ(.46em); }
+.preloader-back { color: var(--green); transform: rotateX(-90deg) translateZ(.46em); }
+@keyframes preloader-letter-swap {
+  0%, 11%, 100% { transform: rotateX(0); }
+  28%, 60% { transform: rotateX(90deg); }
+  78% { transform: rotateX(0); }
+}
+.preloader-descriptor { margin-top: clamp(2px, .5vw, 8px); color: #b6e5aa; font-family: 'Trebuchet MS', 'Aptos', sans-serif; font-size: clamp(.67rem, 1.2vw, .83rem); font-weight: 700; letter-spacing: .37em; text-align: center; }
+.preloader-progress { width: min(76vw, 360px); margin-top: clamp(64px, 12vh, 122px); font-family: 'Trebuchet MS', 'Aptos', sans-serif; font-size: .66rem; font-weight: 700; letter-spacing: .16em; }
+.preloader-progress-label { color: #84988a; }
+.preloader-percent { float: right; color: #b4eda2; font-variant-numeric: tabular-nums; }
+.preloader-track { height: 4px; margin-top: 14px; background: #1a251c; overflow: visible; }
+.preloader-fill { position: relative; display: block; height: 100%; width: 0; background: repeating-linear-gradient(90deg, #b5eea5 0 11px, #94d389 11px 14px, #1b3320 14px 17px); box-shadow: 0 0 16px #b4eda266; }
+.preloader-fill::after { content: ''; position: absolute; right: 0; top: -4px; width: 2px; height: 12px; background: #e5ffdc; box-shadow: 0 0 14px #b4eda2; }
+html.preloading .hero h1, html.preloading .hero-title-line { animation-play-state: paused; }
+
+.site-header { position: sticky; top: 0; z-index: 5; color: #edf7ef; background: #151917; border-bottom: 1px solid #405044; font-family: 'Trebuchet MS', 'Aptos', sans-serif; }
+.site-header.scrolled { box-shadow: 0 8px 24px #0004; }
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .site-header.scrolled {
+    background: #151917db;
+    -webkit-backdrop-filter: saturate(135%) blur(18px);
+    backdrop-filter: saturate(135%) blur(18px);
+  }
+  .mobile-menu:not([hidden]) {
+    background: #181b1fec;
+    -webkit-backdrop-filter: saturate(125%) blur(12px);
+    backdrop-filter: saturate(125%) blur(12px);
+  }
+}
+.scroll-progress { position: absolute; inset: auto 0 -1px; height: 2px; background: var(--green); transform: scaleX(0); transform-origin: left; pointer-events: none; }
+.header-inner { min-height: 82px; display: flex; align-items: center; justify-content: space-between; gap: 27px; }
+.brand { display: inline-flex; align-items: center; gap: 15px; flex-shrink: 0; text-decoration: none; white-space: nowrap; }
+.brand-name { color: #f3f5ef; font: 700 2.1rem/.94 Georgia, Cambria, 'Times New Roman', serif; letter-spacing: -.075em; transition: color .25s ease; }
+.brand-descriptor { padding-left: 14px; border-left: 1px solid #728774; color: #b9c9bd; font-size: .83rem; font-weight: 600; letter-spacing: .005em; line-height: 1.2; }
+.brand:is(:hover, :focus-visible) .brand-name { color: var(--green); }
+.navigation, .header-actions { display: flex; align-items: center; }
+.navigation { gap: clamp(16px, 2.1vw, 34px); }
+.header-actions { gap: 18px; }
+.navigation a { position: relative; display: inline-block; padding-block: 8px; color: #cfdbd0; font-size: .97rem; font-weight: 600; text-decoration: none; white-space: nowrap; transition: color .25s; }
+.navigation a::after { content: ''; position: absolute; inset: auto 0 1px; height: 2px; border-radius: 2px; background: linear-gradient(90deg, #779e78, var(--green)); transform: scaleX(0); transform-origin: left; transition: transform .32s cubic-bezier(.2,.75,.2,1); }
+.navigation a:is(:hover, :focus-visible, [aria-current])::after { transform: scaleX(1); }
+.navigation a:is(:hover, :focus-visible, [aria-current]) { color: #f4faef; }
+.button { display: inline-flex; align-items: center; justify-content: center; min-height: 50px; padding: 11px 21px; text-decoration: none; text-align: center; border-radius: 999px; border: 1px solid transparent; font-weight: 690; line-height: 1.22; transition: background-color .25s, border-color .25s, color .25s, transform .25s, box-shadow .25s; }
+.button:hover { transform: translateY(-2px); }
+.button:active { transform: translateY(1px) scale(.985); }
+.button-primary { background: var(--green); color: #152d23; }
+.button-primary:hover { background-color: #c3ffaf; }
+.button-outline { background: transparent; color: #edf6f0; border-color: #7f9f9473; }
+.button-outline:hover { background: #ffffff0c; border-color: var(--green); }
+.button-nav { min-height: 42px; padding-inline: 16px; font-size: .91rem; color: var(--ink); background: transparent; border-color: #555d63; }
+.button-nav:hover { border-color: #40634a; background: #252c2c; }
+.header-actions .button-nav { color: #e8f4eb; border-color: #728a79; background: #1c241e; }
+.header-actions .button-nav:hover { color: #12251b; background: var(--green); border-color: var(--green); }
+.button-dark { background: #34423b; color: white; }
+.button-dark:hover { background-color: #43594c; }
+.button-dark-outline { color: var(--ink); border-color: #535960; background: transparent; }
+.button-dark-outline:hover { background: #232a2c; border-color: #8daf91; }
+.magnet-shell, .magnet-shift { display: inline-flex; }
+.magnet-shell { position: relative; }
+.magnet-shift { transform: translate3d(var(--magnet-x, 0px), var(--magnet-y, 0px), 0); }
+.menu-toggle, .mobile-menu { display: none; }
+
+.hero {
+  overflow: hidden;
+  color: #f4f6f2;
+  background: var(--paper);
+  border-bottom: 1px solid #365246;
+}
+.hero-inner {
+  min-height: clamp(600px, calc(100svh - 75px), 800px);
+  display: grid;
+  grid-template-columns: minmax(0, .94fr) minmax(0, 1.06fr);
+  grid-template-rows: 1fr auto;
+  align-items: center;
+  gap: 18px 3vw;
+  padding-block: clamp(34px, 4.5vw, 66px) 0;
+}
+.hero-copy { position: relative; z-index: 1; }
+.eyebrow { display: flex; align-items: center; gap: 10px; color: #c8dbce; font-size: .91rem; line-height: 1.35; font-weight: 650; }
+.eyebrow span { width: 19px; height: 1px; background: var(--green); flex: 0 0 19px; }
+.hero h1 { margin-top: 19px; font-size: clamp(3.6rem, 7vw, 7.1rem); font-weight: 800; letter-spacing: -.077em; line-height: 1.04; animation: hero-title-enter .6s cubic-bezier(.2,.75,.25,1); }
+@keyframes hero-title-enter {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.hero h1 em { display: block; width: fit-content; color: var(--green); font: inherit; }
+.hero-title-line {
+  display: inline-block;
+  /* Let the clipped gradient paint the whole first/last glyph and the g descender. */
+  padding: .06em .085em .13em .055em;
+  margin: -.06em -.085em -.13em -.055em;
+}
+@supports ((background-clip: text) or (-webkit-background-clip: text)) {
+  .hero-title-line {
+    background-image: linear-gradient(110deg, #dfe4e1 42%, #fff 49%, #dfe4e1 56%);
+    background-size: 260% 100%;
+    background-position: 100% 0;
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: title-shine 5s linear 1s infinite;
+  }
+  .hero h1 em.hero-title-line {
+    background-image: linear-gradient(110deg, #a9df98 42%, #f4ffe6 49%, #a9df98 56%);
+    animation-delay: 1.35s;
+  }
+  @keyframes title-shine {
+    from { background-position: 100% 0; }
+    to { background-position: 0% 0; }
+  }
+}
+.hero-description { max-width: 440px; margin-top: 24px; color: #c1ccc9; font-size: clamp(1.03rem, 1.38vw, 1.16rem); line-height: 1.65; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 11px; margin-top: 30px; }
+.hero-actions .button-primary { box-shadow: 0 5px 18px #b4eda21d; }
+.hero-actions .button-primary:is(:hover, :focus-visible) { box-shadow: 0 8px 22px #b4eda233; }
+.hero-visual { min-width: 0; }
+.credential-scene {
+  display: grid;
+  place-items: center;
+  position: relative;
+  min-height: clamp(340px, 38vw, 540px);
+  isolation: isolate;
+}
+.credential-scene::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: -3% -5%;
+  background: radial-gradient(ellipse at center, #52705a3d 0%, #52705a13 43%, transparent 69%);
+  pointer-events: none;
+}
+.visual-grid {
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(#bedfc318 1px, transparent 1px), linear-gradient(90deg, #bedfc318 1px, transparent 1px);
+  background-size: 34px 34px;
+  mask-image: radial-gradient(ellipse at 50% 50%, #000, transparent 78%);
+}
+.credential-orbits {
+  width: min(100%, 640px);
+  aspect-ratio: 1.17;
+  position: absolute;
+  transform: rotate(calc(-16deg + var(--orbit-drift, 0deg))) scale(var(--orbit-scale, 1));
+}
+.orbit-spinner { position: absolute; inset: 0; transform: rotate(var(--orbit-spin, 0deg)); transform-origin: center; pointer-events: none; }
+.orbit-ticks {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: repeating-conic-gradient(from 0deg, #b6ec9d72 0deg .38deg, transparent .38deg 3deg);
+  mask-image: radial-gradient(ellipse closest-side, transparent 86%, #000 87% 99%, transparent 100%);
+}
+.orbit-sweep {
+  position: absolute;
+  inset: 5% 1%;
+  border-radius: 50%;
+  background: conic-gradient(from -20deg, transparent 0 19deg, #b8f4a35c 30deg, transparent 48deg 190deg, #b8f4a344 211deg, transparent 228deg);
+  mask-image: radial-gradient(ellipse closest-side, transparent 94%, #000 96% 99%, transparent 100%);
+  filter: drop-shadow(0 0 6px #b8f4a365);
+}
+.orbit { position: absolute; inset: 6% 1%; border: 1px solid #adf09450; border-radius: 50%; }
+.orbit-inner { inset: 18% 11%; border-color: #adf09436; }
+.orbit-inner::after { content: ''; position: absolute; top: -2px; left: 43%; width: 14%; height: 3px; border-radius: 50%; background: linear-gradient(90deg, transparent, #cbffadad, transparent); box-shadow: 0 0 10px #adf09470; }
+.orbit-light { position: absolute; width: 7px; aspect-ratio: 1; border-radius: 50%; background: #c6ffab; box-shadow: 0 0 16px #b4ff86b0; }
+.orbit-light-top { top: 11%; right: 28%; }
+.orbit-light-bottom { bottom: 9%; left: 30%; }
+.orbit-light-partner { top: 15%; left: 19%; width: 8px; opacity: .85; }
+.card-arrival { position: relative; width: min(67%, 432px); margin-right: 5%; }
+.card-drift { perspective: 850px; transform: translate3d(0, var(--card-drift, 0px), 0); pointer-events: none; }
+.card-stage {
+  position: relative;
+  aspect-ratio: 1.56;
+  transform-style: preserve-3d;
+  transform: var(--card-pose, rotateX(9deg) rotateY(-11deg) rotateZ(-12deg));
+}
+.card-stage::before, .card-stage::after {
+  content: '';
+  position: absolute;
+  inset: 5% auto 5% -3px;
+  width: 6px;
+  border-radius: 3px;
+  background: #709b78;
+  transform: rotateY(90deg);
+}
+.card-stage::after { inset-inline: auto -3px; }
+.credential { position: absolute; inset: 0; border-radius: clamp(12px, 1.8vw, 22px); backface-visibility: hidden; }
+.credential-front {
+  transform: translateZ(3px);
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  overflow: hidden;
+  padding: 7% 7.5%;
+  color: #ecf8e9;
+  border: 1px solid #b6f5ab95;
+  background: radial-gradient(ellipse at 91% 91%, #67bd7b83, transparent 55%), repeating-linear-gradient(154deg, #aafab018 0 1px, transparent 1px 8px), linear-gradient(132deg, #315957, #183637 52%, #2e5c49);
+  box-shadow: inset 0 1px 1px #ffffff52, 0 22px 40px #06182094;
+}
+.credential-front::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 60% 35%, #e2ffe345, transparent 65%);
+  opacity: .42;
+  pointer-events: none;
+  transition: opacity .3s ease;
+}
+.card-arrival.is-hovered .credential-front::after { opacity: .76; }
+.credential-top { display: flex; justify-content: space-between; align-items: start; }
+.credential-brand { color: #d4ffbc; font-size: clamp(1.65rem, 3.9vw, 3.32rem); font-weight: 800; line-height: .95; letter-spacing: -.045em; }
+.credential-kind { color: #d6e8d5; text-align: right; font-size: clamp(.48rem, .76vw, .69rem); line-height: 1.3; font-weight: 700; letter-spacing: .12em; }
+.credential-chip {
+  position: relative;
+  align-self: center;
+  width: 18%;
+  aspect-ratio: 1.3;
+  overflow: hidden;
+  border: 1px solid #def0b8;
+  border-radius: 15%;
+  background: linear-gradient(130deg, #e4f6bf, #8caa84 45%, #c6e8a7 75%, #8ea37b);
+}
+.credential-chip::before, .credential-chip::after { position: absolute; content: ''; inset: 25% 0; border-block: 1px solid #4f7056; }
+.credential-chip::after { inset: 0 34%; border-block: 0; border-inline: 1px solid #4f7056; }
+.credential-chip i { position: absolute; z-index: 1; inset: 28% 27%; background: #c2da9f; border-radius: 28%; border: 1px solid #587855; }
+.credential-bottom { display: grid; gap: 4px; line-height: 1.2; }
+.credential-bottom span { font-size: clamp(.72rem, 1.4vw, 1.15rem); font-weight: 650; }
+.credential-bottom small { color: #c1e5c7; font-size: clamp(.44rem, .7vw, .64rem); letter-spacing: .105em; }
+.credential-check { position: absolute; display: grid; place-items: center; bottom: 11%; right: 8%; width: 17%; aspect-ratio: 1; border: 1px solid #beffab7e; border-radius: 50%; box-shadow: inset 0 0 0 5px #bbffab18; }
+.credential-check i { width: 35%; aspect-ratio: 1.6; border: solid #c7ffac; border-width: 0 0 2px 2px; transform: translateY(-15%) rotate(-45deg); }
+.scenario { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, .94fr) minmax(0, 1.06fr); gap: 16px 3vw; align-items: center; padding-block: 16px; border-top: 1px solid #557263; }
+.scenario-controls { display: flex; flex-wrap: wrap; gap: 8px; }
+.scenario-controls button { min-height: 36px; border: 1px solid transparent; border-radius: 999px; background: transparent; padding: 7px 11px; color: #ced9d7; font-size: .87rem; line-height: 1.2; white-space: nowrap; transition: background-color .2s, border-color .2s, box-shadow .2s; }
+.scenario-controls button:hover { color: #fff; border-color: #ffffff40; }
+.scenario-controls button[aria-pressed=true] { background: var(--green); color: #162318; font-weight: 700; box-shadow: 0 3px 14px #b4eda22d; }
+.scenario-controls button.jelly-pop { animation: jelly-pop .56s cubic-bezier(.2,.7,.2,1); }
+.scenario-controls button.jelly-left { animation: jelly-left .56s cubic-bezier(.2,.7,.2,1); }
+.scenario-controls button.jelly-right { animation: jelly-right .56s cubic-bezier(.2,.7,.2,1); }
+@keyframes jelly-pop {
+  0%, 100% { transform: scale(1); }
+  27% { transform: scale(1.1, .9); }
+  48% { transform: scale(.97, 1.07); }
+  70% { transform: scale(1.035, .98); }
+}
+@keyframes jelly-left { 0%, 100% { transform: translateX(0); } 35% { transform: translateX(-6px); } 70% { transform: translateX(2px); } }
+@keyframes jelly-right { 0%, 100% { transform: translateX(0); } 35% { transform: translateX(6px); } 70% { transform: translateX(-2px); } }
+.scenario-content { display: flex; align-items: center; gap: 12px; min-height: 50px; }
+.scenario-content strong { display: block; color: #f4f9f3; font-size: 1.04rem; line-height: 1.25; }
+.scenario-content p { margin-top: 3px; color: #c4d1cc; font-size: .89rem; line-height: 1.37; }
+.scenario-icon { width: 39px; height: 39px; position: relative; display: grid; place-items: center; flex: 0 0 39px; border: 1px solid #ffffff32; border-radius: 6px; color: var(--green); }
+.scenario-icon::before { content: ''; width: 15px; height: 19px; border: 1.5px solid currentColor; border-radius: 3px; }
+.scenario-icon::after { content: ''; position: absolute; width: 7px; height: 4px; border-bottom: 1.5px solid currentColor; border-left: 1.5px solid currentColor; transform: rotate(-45deg); }
+.scenario-content[data-mode=invoice] .scenario-icon::after { transform: none; border-left: 0; box-shadow: 0 3px 0 -1px currentColor; }
+.scenario-content[data-mode=access] .scenario-icon::before { height: 13px; margin-top: 6px; }
+.scenario-content[data-mode=access] .scenario-icon::after { width: 10px; height: 8px; top: 7px; border: 1.5px solid currentColor; border-bottom: 0; border-radius: 5px 5px 0 0; transform: none; }
+
+.entry-links { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-bottom: 1px solid var(--line); }
+.entry-links > * { min-width: 0; display: flex; align-items: center; text-align: left; gap: 14px; padding: 20px 16px; min-height: 86px; border: 0; border-right: 1px solid var(--line); border-radius: 0; color: var(--ink); background: transparent; text-decoration: none; transition: background-color .22s, color .22s; }
+.entry-links > :last-child { border-right: 0; }
+.entry-links > :is(:hover, :focus-visible) { background: #1c2024; }
+.entry-links > *::after {
+  content: '';
+  flex: 0 0 8px;
+  aspect-ratio: 1;
+  margin-inline: auto 6px;
+  border: solid #8a9e90;
+  border-width: 1.5px 1.5px 0 0;
+  transform: rotate(45deg);
+  transition: transform .2s ease;
+}
+.entry-links > :is(:hover, :focus-visible)::after { transform: translateX(4px) rotate(45deg); }
+.entry-links strong, .entry-links small { display: block; line-height: 1.3; }
+.entry-links strong { font-size: 1rem; font-weight: 720; }
+.entry-links small { margin-top: 4px; font-size: .87rem; color: var(--body); }
+.entry-icon { display: grid; place-items: center; position: relative; width: 36px; aspect-ratio: 1; color: var(--green); border: 1px solid var(--line); border-radius: 6px; flex: 0 0 36px; }
+.entry-icon::before, .entry-icon::after { content: ''; position: absolute; }
+.entry-person::before { width: 8px; height: 8px; top: 8px; border: 1.4px solid currentColor; border-radius: 50%; }
+.entry-person::after { width: 15px; height: 8px; bottom: 8px; border: 1.4px solid currentColor; border-radius: 6px 6px 2px 2px; }
+.entry-company::before { width: 14px; height: 17px; border: 1.4px solid currentColor; border-radius: 2px; }
+.entry-company::after { width: 6px; height: 6px; top: 12px; border-block: 1.4px solid currentColor; }
+.entry-renew::before { width: 16px; height: 16px; border: 1.4px solid currentColor; border-right-color: transparent; border-radius: 50%; }
+.entry-renew::after { right: 10px; top: 9px; width: 5px; height: 5px; border: solid currentColor; border-width: 0 1.4px 1.4px 0; }
+
+h2 { font-size: clamp(2.15rem, 4.05vw, 3.85rem); font-weight: 735; letter-spacing: -.055em; }
+.scroll-float { perspective: 720px; }
+.scroll-float .float-word { display: inline-block; white-space: nowrap; }
+.scroll-float .float-char { display: inline-block; transform-origin: 50% 85%; }
+.partner h2 { margin-top: 12px; }
+.section-intro { max-width: 610px; margin-top: 13px; color: var(--body); }
+.section-head { display: flex; justify-content: space-between; align-items: end; gap: 24px; margin-bottom: 29px; }
+.segmented { position: relative; display: flex; flex: 0 0 auto; gap: 4px; align-items: center; max-width: 100%; padding: 4px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; }
+.segmented button { position: relative; z-index: 1; padding: 9px 13px; border: 0; border-radius: 8px; min-height: 40px; color: var(--body); background: transparent; font-size: .91rem; font-weight: 650; }
+.segmented button[aria-pressed=true] { background: #30343b; color: var(--ink); }
+.segmented .segment-thumb { display: none; position: absolute; z-index: 0; top: 4px; bottom: 4px; border-radius: 8px; background: #30343b; box-shadow: inset 0 1px 0 #ffffff0e, 0 2px 7px #0003; pointer-events: none; }
+.segmented.is-enhanced .segment-thumb { display: block; }
+.segmented.is-enhanced button[aria-pressed=true] { background: transparent; }
+.segmented button:not([aria-pressed=true]):hover { color: #f0f1f3; }
+.products { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 17px; }
+.product-cell { display: grid; min-width: 0; }
+.product { min-width: 0; display: flex; flex-direction: column; gap: 15px; padding: clamp(17px, 2.4vw, 29px); background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: inset 0 2px 0 transparent; transition: transform .28s, border-color .25s, box-shadow .28s; }
+.product:hover, .product:focus-within { transform: translateY(-3px); border-color: #789684; box-shadow: inset 0 1px 0 #b4eda25c, 0 12px 24px #0005; }
+.product-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 9px; }
+.product-icon { width: 43px; height: 43px; position: relative; display: grid; place-items: center; border-radius: 11px; background: #25352f; color: var(--green); }
+.product-icon i { display: block; width: 20px; height: 15px; border: 1.5px solid currentColor; border-radius: 4px; }
+.product-icon i::after { content: ''; position: absolute; inset: auto auto 17px 16px; width: 9px; height: 2px; background: currentColor; }
+.product-icon.token i { width: 12px; height: 21px; transform: rotate(33deg); border-radius: 5px; position: relative; }
+.product-icon.token i::after { inset: auto auto 3px 3px; width: 4px; }
+.product-icon.cloud i { border-radius: 12px; position: relative; width: 23px; height: 11px; margin-top: 7px; }
+.product-icon.cloud i::after { inset: -8px 3px auto auto; width: 11px; height: 9px; border: 1.5px solid currentColor; border-bottom: 0; border-radius: 80% 80% 0 0; background: #25352f; }
+.product-format { color: #a6c1ac; font-size: .85rem; font-weight: 660; }
+.product h3 { font-size: clamp(1.38rem, 2.15vw, 1.78rem); letter-spacing: -.034em; }
+.product p { color: var(--body); }
+.product-meta { margin-top: auto; padding-top: 14px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 9px; color: var(--body); font-size: .91rem; }
+.product-price { font-size: 1.56rem; font-weight: 760; line-height: 1.15; letter-spacing: -.045em; color: var(--ink); }
+.product .button { width: 100%; }
+.catalog-foot { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px 18px; margin-top: 16px; color: var(--body); font-size: .88rem; }
+.catalog-foot a { color: var(--green); font-weight: 675; text-underline-offset: .24em; }
+
+.process { background: var(--paper); color: #f1f6ed; border-block: 1px solid #2a3c43; }
+.process-layout { display: grid; grid-template-columns: minmax(0, .87fr) minmax(0, 1.13fr); gap: clamp(28px, 8vw, 135px); align-items: start; }
+.process-sticky { position: sticky; top: clamp(99px, 16vh, 155px); }
+.process h2 { font-size: clamp(2.8rem, 5.6vw, 5.45rem); }
+.process .section-intro, .steps p { color: #c1cec9; }
+.process-preview { padding: 20px; max-width: 366px; margin-top: 28px; border: 1px solid var(--line); background: var(--surface); border-radius: 8px; }
+.preview-label { display: block; color: #b0c6b7; font-size: .88rem; }
+.preview-stage { display: block; margin-top: 4px; color: #eff9ed; font-size: 1.12rem; }
+.preview-meter { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 17px; }
+.preview-meter i { height: 3px; border-radius: 2px; background: #516760; transition: background-color .45s, box-shadow .45s; }
+.preview-meter i:first-child, .preview-meter i.is-reached { background: var(--green); box-shadow: 0 0 12px #a9f58b32; }
+.steps { --rail-gutter: 26px; position: relative; display: grid; gap: 8px; padding: 0 0 0 var(--rail-gutter); margin: 0; list-style: none; }
+.steps::before, .steps::after { content: ''; position: absolute; inset: 0 auto 0 4px; width: 2px; background: #455e55; }
+.steps::after { background: #a9f58b; transform-origin: top; transform: scaleY(var(--process-progress, 0)); }
+.steps li { position: relative; z-index: 1; min-height: clamp(140px, 22vh, 210px); display: grid; align-content: center; grid-template-columns: auto 1fr; gap: clamp(15px, 2vw, 25px); padding: clamp(20px, 3.4vw, 42px); border: 1px solid var(--line); border-radius: 8px; transition: background-color .45s, border-color .45s; }
+.steps li::before { content: ''; position: absolute; left: calc(-1 * var(--rail-gutter)); top: calc(50% - 5px); width: 9px; aspect-ratio: 1; background: #344d45; border: 1px solid #819a89; border-radius: 50%; transition: background-color .3s ease, box-shadow .3s ease; }
+.steps li.is-current::before { background: var(--green); border-color: var(--green); box-shadow: 0 0 0 4px #a9f58b35; }
+.steps li.is-current { background: #202823; border-color: #62796b; }
+.step-number { align-self: start; font-family: ui-monospace, monospace; font-size: 1rem; font-weight: 650; line-height: 1.9; color: #b7ccba; transition: color .35s; }
+.steps li.is-current .step-number { color: var(--green); }
+.steps h3 { font-size: clamp(1.25rem, 2.4vw, 2.25rem); letter-spacing: -.03em; }
+.steps p { margin-top: 10px; max-width: 410px; }
+.table-scroll { margin-top: 25px; overflow-x: auto; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; }
+table { width: 100%; min-width: 690px; border-collapse: collapse; table-layout: fixed; text-align: left; }
+th, td { padding: 15px clamp(14px, 2vw, 27px); vertical-align: top; }
+thead { background: #25282d; color: var(--ink); }
+tbody td { color: var(--body); }
+tbody tr + tr { border-top: 1px solid var(--line); }
+.partner { position: relative; isolation: isolate; overflow: hidden; background: var(--paper); color: var(--ink); border-block: 1px solid var(--line); }
+.partner-inner { min-height: clamp(380px, 43vw, 620px); display: grid; align-items: center; padding-block: clamp(52px, 9vw, 120px); }
+.partner-copy { z-index: 1; }
+.partner h2 { font-size: clamp(2.45rem, 5.8vw, 6rem); line-height: .97; }
+.partner h2 em { display: block; color: var(--green); font: inherit; }
+.partner p:not(.eyebrow) { color: #c0d1c3; max-width: 460px; margin-top: 18px; }
+.partner .magnet-shell { margin-top: 24px; }
+.partner-orbit { position: absolute; z-index: -1; width: min(61%, 840px); aspect-ratio: 1; top: 50%; right: -12%; opacity: .78; transform: translateY(-50%) rotate(var(--partner-angle, -18deg)) scale(var(--partner-scale, .87)); }
+.partner-orbit::before { content: ''; position: absolute; inset: 15%; border-radius: 50%; background: radial-gradient(circle, #8bc27d0c, transparent 68%); }
+.partner-orbit .orbit-inner { inset: 12%; border-color: #adf0944c; }
+.faq { display: grid; grid-template-columns: 1fr 1.55fr; gap: 46px; }
+.faq .button { margin-top: 21px; }
+.faq-items { border-top: 1px solid var(--line); }
+.faq details { border-bottom: 1px solid var(--line); }
+.faq summary { list-style: none; cursor: pointer; position: relative; padding: 17px 36px 17px 0; font-weight: 680; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: '+'; position: absolute; right: 8px; top: 10px; font-size: 1.55rem; color: var(--green); }
+.faq details[open] summary::after { content: '−'; }
+.faq details p { padding: 0 38px 17px 0; color: var(--body); }
+@keyframes content-enter {
+  from { opacity: .52; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.motion-enter { animation: content-enter .52s cubic-bezier(.2,.7,.24,1) var(--enter-delay, 0ms) backwards; }
+@keyframes fade-content-enter { from { opacity: .25; } to { opacity: 1; } }
+.fade-once { animation: fade-content-enter .62s cubic-bezier(.2,.7,.25,1) var(--fade-delay, 0ms) backwards; }
+.scroll-reveal {
+  filter: blur(var(--reveal-blur, 0px));
+  opacity: var(--reveal-opacity, 1);
+  transform: translate3d(0, var(--reveal-y, 0px), 0);
+  transition: filter .18s linear, opacity .18s linear;
+}
+.entry-links > .scroll-reveal { transition: background-color .22s, color .22s, filter .18s linear, opacity .18s linear; }
+.steps li.scroll-reveal { transition: background-color .45s, border-color .45s, filter .18s linear, opacity .18s linear; }
+.faq details[open] p { animation: content-enter .28s ease-out; }
+.site-footer { background: #151917; color: #c1cec3; border-top: 1px solid #405044; font-family: 'Trebuchet MS', 'Aptos', sans-serif; }
+.footer-top { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 34px; padding-block: 49px 38px; }
+.site-footer .brand-name { font-size: 2.8rem; }
+.site-footer .brand-descriptor { font-size: .92rem; }
+.site-footer nav { display: grid; grid-template-columns: repeat(2, max-content); gap: 11px 38px; }
+.site-footer nav a { position: relative; width: fit-content; color: #d6e0d8; font-size: .96rem; font-weight: 600; text-decoration: none; transition: color .25s, transform .25s; }
+.site-footer nav a::after { content: ''; position: absolute; inset: auto 0 -4px; height: 1px; background: var(--green); transform: scaleX(0); transform-origin: left; transition: transform .28s ease; }
+.site-footer nav a:is(:hover, :focus-visible) { color: var(--green); transform: translateX(3px); }
+.site-footer nav a:is(:hover, :focus-visible)::after { transform: scaleX(1); }
+.footer-note { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 9px 22px; padding-block: 21px 25px; border-top: 1px solid #415247; color: #aebfaf; font-size: .86rem; }
+.footer-note a { text-underline-offset: .23em; }
+
+.flow { width: min(820px, calc(100% - 36px)); margin: 24px auto 32px; color: var(--ink); border: 1px solid var(--line); border-radius: 10px; background: var(--surface); box-shadow: 0 16px 42px #0005; }
+.flow-shell { position: relative; padding: clamp(20px, 5vw, 35px); }
+.flow-shell h2 { text-wrap: balance; }
+.flow-close { position: absolute; top: 13px; right: 13px; width: 41px; height: 41px; border-radius: 50%; border: 1px solid var(--line); color: var(--ink); background: #292e34; font-size: 1.35rem; line-height: 1; }
+.flow-close:hover { background: #333a41; }
+.flow h2 { font-size: clamp(1.8rem, 5vw, 2.45rem); margin-top: 9px; padding-right: 25px; }
+.flow p { margin-top: 12px; color: var(--body); }
+.flow .eyebrow { margin-top: 0; color: var(--green); }
+.flow-actions { margin-top: 20px; display: flex; gap: 10px; flex-wrap: wrap; }
+.flow-options { display: grid; gap: 8px; margin-top: 19px; }
+.flow-option { text-align: left; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 12px 15px; display: grid; gap: 3px; transition: background-color .2s, border-color .2s, transform .2s; }
+.flow-option:hover { background: #293038; border-color: #729182; }
+.flow-option:active { transform: scale(.992); }
+.flow-option span { color: var(--body); font-size: .9rem; }
+.flow-note { border-left: 3px solid #7aa886; padding: 9px 11px; background: #202b26; border-radius: 2px 8px 8px 2px; font-size: .92rem; }
+.order-lines { display: grid; gap: 0; margin: 18px 0 0; }
+.order-lines div { display: flex; justify-content: space-between; gap: 12px; border-top: 1px solid var(--line); padding: 9px 0; }
+.order-lines dt { color: var(--body); }
+.order-lines dd { margin: 0; text-align: right; font-weight: 690; }
+.review-list { margin: 18px 0 0; padding-left: 23px; color: var(--body); }
+.review-list li + li { margin-top: 6px; }
+
+@media (max-width: 1100px) {
+  .navigation { gap: 14px; }
+  .navigation a { font-size: .9rem; }
+  .header-inner { gap: 14px; }
+  .brand { gap: 10px; }
+  .brand-name { font-size: 1.95rem; }
+  .brand-descriptor { padding-left: 10px; font-size: .76rem; }
+}
+@media (max-width: 970px) {
+  .container { width: calc(100% - 56px); }
+  .navigation { gap: 13px; }
+  .navigation a { font-size: .88rem; }
+  .section-head { align-items: start; flex-direction: column; }
+}
+@media (max-width: 900px) {
+  html { scroll-padding-top: 78px; }
+  .header-inner { min-height: 65px; }
+  .brand-name { font-size: 1.9rem; }
+  .brand-descriptor { font-size: .74rem; }
+  .navigation, .header-actions .button-nav { display: none; }
+  .menu-toggle { width: 42px; height: 42px; padding: 10px; display: grid; align-content: center; gap: 6px; background: transparent; border: 1px solid #aebbaf; border-radius: 6px; }
+  .menu-toggle span { height: 1px; background: #edf7ef; }
+  .mobile-menu [aria-current] { color: var(--green-dark); font-weight: 700; }
+  .mobile-menu { position: absolute; display: grid; gap: 3px; inset: 100% 0 auto; padding: 9px 18px 17px; background: #181b1f; box-shadow: 0 14px 20px #0007; }
+  .mobile-menu a { color: var(--ink); font-size: .96rem; font-weight: 600; text-decoration: none; padding: 8px 0; }
+  .mobile-menu button { justify-self: start; }
+}
+@media (max-width: 760px) {
+  .container { width: calc(100% - 36px); }
+  .footer-top { grid-template-columns: 1fr; gap: 32px; padding-block: 39px 30px; }
+  .site-footer .brand-name { font-size: 2.45rem; }
+  .site-footer nav { grid-template-columns: repeat(2, max-content); }
+  .hero-inner { grid-template-columns: 1fr; grid-template-rows: auto; min-height: 0; gap: 19px; padding-block: 42px 0; }
+  .hero h1 { font-size: clamp(3.5rem, 11vw, 5.6rem); }
+  .scenario { grid-template-columns: 1fr; gap: 10px; }
+  .credential-scene { min-height: clamp(240px, 55vw, 360px); }
+  .products { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .process-layout { grid-template-columns: 1fr; }
+  .process-sticky { position: static; }
+  .process-preview { display: none; }
+  .faq { grid-template-columns: 1fr; gap: 24px; }
+}
+@media (max-width: 480px) {
+  .section { padding-block: 53px; }
+  .products { grid-template-columns: 1fr; }
+  .scenario-controls { display: grid; grid-template-columns: .9fr 1fr 1.2fr; gap: 2px; }
+  .scenario-controls button { padding-inline: 4px; white-space: normal; font-size: .82rem; }
+  .entry-links { grid-template-columns: 1fr; }
+  .entry-links > * { border-right: 0; border-bottom: 1px solid var(--line); min-height: 68px; padding: 11px 3px; }
+  .entry-links > :last-child { border-bottom: 0; }
+  .partner-orbit { right: -28%; width: 100%; opacity: .32; }
+  .hero-actions .button { padding-inline: 15px; font-size: .94rem; }
+  .site-footer nav { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 16px; }
+  .site-footer nav a { font-size: .9rem; }
+  .flow-actions .button { flex: auto; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
+  .preloader-letter { animation: none !important; transform: none !important; }
+  .preloader-back { display: none; }
+  .magnet-shift { transform: none !important; }
+  .scroll-reveal { filter: none !important; opacity: 1 !important; transform: none !important; }
+  .scroll-float .float-char { filter: none !important; opacity: 1 !important; transform: none !important; }
+  .hero-title-line { background-image: none; -webkit-text-fill-color: currentColor; animation: none !important; }
+  .button:hover, .button:active, .flow-option:active, .product:hover, .product:focus-within { transform: none; }
+  .card-drift { transform: none; }
+  .card-stage { transform: rotateX(9deg) rotateY(-11deg) rotateZ(-12deg); }
+  .hero h1, .motion-enter, .fade-once, .faq details[open] p { animation: none; }
+  .credential-orbits { transform: rotate(-16deg); }
+  .partner-orbit { transform: translateY(-50%) rotate(-18deg) scale(.87); }
+  .orbit-spinner { transform: none !important; }
+  .card-arrival.is-hovered .credential-front::after { opacity: .42; }
+  .steps::after { display: none; }
+}
+</style>
+
+</head>
+<body id="inicio">
+  <div class="site-preloader" id="site-preloader" role="status" aria-label="Carregando JCL Certificação Digital">
+    <div class="preloader-content">
+      <div class="preloader-brand" aria-hidden="true">
+        <span class="preloader-letter preloader-letter-j" style="--letter:0"><span class="preloader-face preloader-front">J</span><span class="preloader-face preloader-back">J</span></span>
+        <span class="preloader-letter preloader-letter-c" style="--letter:1"><span class="preloader-face preloader-front">C</span><span class="preloader-face preloader-back">C</span></span>
+        <span class="preloader-letter preloader-letter-l" style="--letter:2"><span class="preloader-face preloader-front">L</span><span class="preloader-face preloader-back">L</span></span>
+      </div>
+      <p class="preloader-descriptor" aria-hidden="true">CERTIFICAÇÃO DIGITAL</p>
+      <div class="preloader-progress" aria-hidden="true">
+        <span class="preloader-progress-label">CARREGANDO</span>
+        <span class="preloader-percent">00%</span>
+        <div class="preloader-track"><span class="preloader-fill"></span></div>
+      </div>
+    </div>
+  </div>
+  <a class="skip-link" href="#principal">Pular para o conteúdo</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#inicio" aria-label="JCL Certificação Digital — início">
+        <span class="brand-name">JCL</span><span class="brand-descriptor">Certificação Digital</span>
+      </a>
+      <nav class="navigation" aria-label="Menu principal">
+        <span class="magnet-shell" data-magnet="nav"><span class="magnet-shift"><a href="#certificados">Certificados</a></span></span>
+        <span class="magnet-shell" data-magnet="nav"><span class="magnet-shift"><a href="#como-funciona">Como funciona</a></span></span>
+        <span class="magnet-shell" data-magnet="nav"><span class="magnet-shift"><a href="#parcerias">Seja parceiro</a></span></span>
+        <span class="magnet-shell" data-magnet="nav"><span class="magnet-shift"><a href="#duvidas">Dúvidas</a></span></span>
+      </nav>
+      <div class="header-actions">
+        <button type="button" class="button button-nav" data-open="renew">Renovar certificado</button>
+        <button type="button" class="menu-toggle" aria-label="Abrir menu" aria-controls="mobile-menu" aria-expanded="false"><span></span><span></span></button>
+      </div>
+    </div>
+    <nav class="mobile-menu" id="mobile-menu" aria-label="Menu móvel" hidden>
+      <a href="#certificados">Certificados</a><a href="#como-funciona">Como funciona</a><a href="#parcerias">Seja parceiro</a><a href="#duvidas">Dúvidas</a>
+      <button type="button" class="button button-nav" data-open="renew">Renovar certificado</button>
+    </nav>
+    <div class="scroll-progress" aria-hidden="true"></div>
+  </header>
+
+  <main id="principal">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <p class="eyebrow"><span></span> Emissão remota ou presencial</p>
+          <h1 id="hero-title"><span class="hero-title-line">Certificado</span> <em class="hero-title-line">digital.</em></h1>
+          <p class="hero-description">Encontre o e-CPF ou e-CNPJ que você precisa para assinar documentos, emitir notas fiscais ou acessar sistemas online.</p>
+          <div class="hero-actions">
+            <span class="magnet-shell" data-magnet><span class="magnet-shift"><a class="button button-primary" href="#certificados">Ver certificados</a></span></span>
+            <button type="button" class="button button-outline" data-open="guide">Me ajude a escolher</button>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <div class="credential-scene" id="cartao-digital" aria-hidden="true">
+            <div class="visual-grid"></div>
+            <div class="credential-orbits">
+              <div class="orbit-spinner">
+                <div class="orbit-ticks"></div>
+                <div class="orbit-sweep"></div>
+                <div class="orbit orbit-outer"></div>
+                <div class="orbit orbit-inner"></div>
+                <i class="orbit-light orbit-light-top"></i>
+                <i class="orbit-light orbit-light-bottom"></i>
+              </div>
+            </div>
+            <div class="card-arrival">
+              <div class="card-drift">
+                <div class="card-stage">
+                  <div class="credential credential-front">
+                    <div class="credential-top"><span class="credential-brand">JCL</span><span class="credential-kind">CERTIFICAÇÃO<br>DIGITAL</span></div>
+                    <div class="credential-chip"><i></i></div>
+                    <div class="credential-bottom"><span>Identidade digital</span><small>PESSOAS &amp; EMPRESAS</small></div>
+                    <div class="credential-check"><i></i></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="scenario">
+          <div class="scenario-controls" aria-label="Aplicações do certificado" role="group">
+            <button type="button" data-scenario="sign" aria-controls="hero-scenario" aria-pressed="true">Assinatura</button>
+            <button type="button" data-scenario="invoice" aria-controls="hero-scenario" aria-pressed="false">Notas fiscais</button>
+            <button type="button" data-scenario="access" aria-controls="hero-scenario" aria-pressed="false">Acesso a portais</button>
+          </div>
+          <div class="scenario-content" id="hero-scenario" aria-live="polite">
+            <span class="scenario-icon" aria-hidden="true"></span>
+            <div><strong>Assine seus documentos</strong><p>Use o e-CPF em plataformas de assinatura compatíveis.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <div data-flow-slot="guide"></div>
+
+    <nav class="container entry-links" aria-label="Atalhos de atendimento">
+      <a href="#certificados" data-catalog-profile="person" data-reveal><span class="entry-icon entry-person" aria-hidden="true"></span><span><strong>Sou pessoa física</strong><small>Ver opções de e-CPF</small></span></a>
+      <a href="#certificados" data-catalog-profile="company" data-reveal><span class="entry-icon entry-company" aria-hidden="true"></span><span><strong>Tenho uma empresa</strong><small>Ver opções de e-CNPJ</small></span></a>
+      <button type="button" data-open="renew" data-reveal><span class="entry-icon entry-renew" aria-hidden="true"></span><span><strong>Já tenho um certificado</strong><small>Ver como renovar</small></span></button>
+    </nav>
+
+    <section class="section catalog container" id="certificados" aria-labelledby="catalog-title">
+      <div class="section-head" data-reveal>
+        <div><h2 id="catalog-title" class="scroll-float" data-scroll-float aria-label="Compare os certificados">Compare os certificados</h2><p class="section-intro">Escolha o titular e compare arquivo, token e nuvem.</p></div>
+        <div class="segmented" role="group" aria-label="Filtrar certificados" data-filters>
+          <span class="segment-thumb" aria-hidden="true"></span>
+          <button type="button" data-filter="company" aria-pressed="true">Para minha empresa</button>
+          <button type="button" data-filter="person" aria-pressed="false">Para mim</button>
+        </div>
+      </div>
+      <p class="sr-only" id="catalog-status" role="status"></p>
+      <div class="products" id="products"></div>
+      <noscript><p>Compare as modalidades na seção abaixo. A seleção de produtos e o pedido demonstrativo precisam de JavaScript.</p></noscript>
+      <div class="catalog-foot" data-fade><p>Modelos, prazos e preços ilustrativos para a demonstração.</p><a href="#comparar">Comparar A1, A3 e nuvem</a></div>
+    </section>
+    <div data-flow-slot="product"></div>
+
+    <section class="section process" id="como-funciona" aria-labelledby="process-title">
+      <div class="container process-layout">
+        <div class="process-sticky">
+          <div class="process-heading" data-reveal><h2 id="process-title" class="scroll-float" data-scroll-float aria-label="Da escolha à emissão.">Da escolha<br>à emissão.</h2><p class="section-intro">O que acontece entre decidir o modelo e começar a usar seu certificado.</p></div>
+          <div class="process-preview" aria-hidden="true" data-fade>
+            <span class="preview-label">Etapa da emissão</span>
+            <strong class="preview-stage">Escolha do certificado</strong>
+            <div class="preview-meter"><i></i><i></i><i></i><i></i></div>
+          </div>
+        </div>
+        <ol class="steps">
+          <li data-stage="Escolha do certificado" data-reveal><span class="step-number" aria-hidden="true">01</span><div><h3>Escolha</h3><p>Compare os modelos e confirme o que o seu sistema ou serviço aceita antes de comprar.</p></div></li>
+          <li data-stage="Revisão do pedido" data-reveal><span class="step-number" aria-hidden="true">02</span><div><h3>Compra</h3><p>Revise o modelo, a validade e a forma de armazenamento no resumo do pedido.</p></div></li>
+          <li data-stage="Validação de identidade" data-reveal><span class="step-number" aria-hidden="true">03</span><div><h3>Validação</h3><p>O titular ou responsável confirma sua identidade. A modalidade disponível depende do caso.</p></div></li>
+          <li data-stage="Certificado pronto para ativação" data-reveal><span class="step-number" aria-hidden="true">04</span><div><h3>Emissão e ativação</h3><p>Siga as instruções para instalar o arquivo, usar a mídia física ou ativar o acesso em nuvem.</p></div></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section container comparison" id="comparar" aria-labelledby="compare-title">
+      <div data-reveal><h2 id="compare-title">A1, A3 ou em nuvem?</h2><p class="section-intro">Veja como cada modelo é armazenado e confira se ele é compatível com o sistema que você usa.</p></div>
+      <div class="table-scroll" tabindex="0" aria-label="Tabela de comparação dos certificados" data-reveal>
+        <table><thead><tr><th scope="col">Característica</th><th scope="col">A1 em arquivo</th><th scope="col">A3 em mídia física</th><th scope="col">A3 em nuvem</th></tr></thead>
+        <tbody><tr><th scope="row">Armazenamento</th><td>Arquivo digital</td><td>Token ou cartão criptográfico</td><td>Ambiente remoto protegido</td></tr>
+        <tr><th scope="row">Como usar</th><td>Instale o arquivo no ambiente compatível</td><td>Conecte o token ou use um leitor de cartão</td><td>Autorize o uso pelo aplicativo do provedor</td></tr>
+        <tr><th scope="row">Quando avaliar</th><td>Uso em sistemas compatíveis com arquivo A1</td><td>Quando você prefere uma mídia física</td><td>Quando você precisa usar em dispositivos diferentes</td></tr></tbody></table>
+      </div>
+    </section>
+
+    <section class="partner" id="parcerias" aria-labelledby="partner-title">
+      <div class="partner-orbit" aria-hidden="true"><div class="orbit-spinner"><div class="orbit-ticks"></div><div class="orbit-sweep"></div><div class="orbit orbit-inner"></div><i class="orbit-light orbit-light-partner"></i></div></div>
+      <div class="container partner-inner">
+        <div class="partner-copy" data-reveal>
+          <p class="eyebrow"><span></span> Para contadores e empresas</p>
+          <h2 id="partner-title" class="scroll-float" data-scroll-float aria-label="Ofereça certificados aos seus clientes.">Ofereça certificados <em>aos seus clientes.</em></h2>
+          <p>Conheça a parceria da JCL para revenda de certificados digitais.</p>
+          <span class="magnet-shell" data-magnet><span class="magnet-shift"><button type="button" class="button button-primary" data-open="partner">Conhecer a parceria</button></span></span>
+        </div>
+      </div>
+    </section>
+    <div data-flow-slot="partner"></div>
+
+    <section class="section container faq" id="duvidas" aria-labelledby="faq-title">
+      <div data-reveal><h2 id="faq-title">Perguntas frequentes</h2><button type="button" class="button button-dark-outline" data-open="renew">Ver opções de renovação</button></div>
+      <div class="faq-items" data-reveal>
+        <details><summary>O que é um certificado digital?</summary><p>É uma identidade eletrônica que vincula uma pessoa ou empresa a uma credencial digital. Dependendo do modelo e do serviço, ela pode ser usada para assinar documentos, acessar sistemas e cumprir obrigações fiscais.</p></details>
+        <details><summary>Qual é a diferença entre e-CPF e e-CNPJ?</summary><p>O e-CPF identifica uma pessoa física. O e-CNPJ identifica uma empresa e tem uma pessoa responsável pelo seu uso. Confira qual identificação o seu sistema exige.</p></details>
+        <details><summary>MEI precisa de certificado para emitir nota fiscal?</summary><p>Depende do tipo de nota e do sistema de emissão. Alguns serviços permitem acesso por outros meios. Confira a exigência do emissor que você utiliza antes de comprar.</p></details>
+        <details><summary>Quais documentos são usados na validação?</summary><p>Os documentos dependem do titular e da modalidade escolhida. Em geral, a equipe verifica a identificação do titular ou responsável e, para empresas, a documentação exigida para comprovar a representação.</p></details>
+        <details><summary>Posso emitir de casa?</summary><p>A JCL anuncia emissão remota e presencial. A equipe confirma qual opção está disponível para você e orienta sobre a validação.</p></details>
+        <details><summary>O que fazer se meu certificado vencer?</summary><p>Confirme o fluxo com o atendimento. Um certificado vencido pode exigir nova validação de identidade. Para quem usa o certificado no dia a dia, vale verificar a situação antes da data de vencimento.</p></details>
+        <details><summary>Troquei de computador. Como continuo usando?</summary><p>Para A1, verifique se tem uma cópia segura do arquivo e a senha de instalação. Para A3, siga as instruções do seu token, cartão ou aplicativo de nuvem. Em caso de perda do arquivo, da mídia ou de acesso, fale com o emissor.</p></details>
+      </div>
+    </section>
+    <div data-flow-slot="renew"></div>
+
+    <section class="flow" id="painel-certificados" aria-labelledby="flow-title" hidden>
+      <div class="flow-shell">
+        <button type="button" class="flow-close" aria-label="Fechar painel">×</button>
+        <div id="flow-content"><h2 id="flow-title">Escolha um certificado</h2></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-top" data-fade>
+      <a class="brand" href="#inicio" aria-label="JCL Certificação Digital — início"><span class="brand-name">JCL</span><span class="brand-descriptor">Certificação Digital</span></a>
+      <nav aria-label="Links do rodapé"><a href="#certificados">Certificados</a><a href="#como-funciona">Como funciona</a><a href="#parcerias">Parcerias</a><a href="https://www.instagram.com/jclcertificacao/" target="_blank" rel="noopener noreferrer">Instagram da JCL</a></nav>
+    </div>
+    <div class="container footer-note" data-fade><span>Protótipo demonstrativo. Navegação sem cadastro.</span><a href="https://www.gov.br/iti/pt-br/acesso-a-informacao/perguntas-frequentes/certificacao-digital" target="_blank" rel="noopener noreferrer">Informações sobre certificação no ITI</a></div>
+  </footer>
+
+<script>
+'use strict';
+
+const productsByProfile = {
+  company: {
+    label: 'e-CNPJ', audience: 'Pessoa jurídica',
+    uses: 'Para identificar sua empresa em sistemas compatíveis, emitir documentos fiscais ou acessar serviços empresariais.',
+    prices: { file: 199, token: 299, cloud: 229 }
+  },
+  person: {
+    label: 'e-CPF', audience: 'Pessoa física',
+    uses: 'Para identificar você como pessoa física, assinar documentos e acessar serviços compatíveis.',
+    prices: { file: 119, token: 229, cloud: 149 }
+  }
+};
+
+const formats = {
+  file: {
+    label: 'A1', badge: 'Arquivo digital', storage: 'Arquivo instalado em ambiente compatível', validity: '12 meses',
+    short: 'Instale em um ambiente compatível e use o certificado como arquivo digital.',
+    reason: 'O A1 é uma opção quando o sistema que você usa aceita certificado em arquivo.'
+  },
+  token: {
+    label: 'A3', badge: 'Token físico', storage: 'Token criptográfico', validity: '24 meses',
+    short: 'Use o certificado com um token físico em um computador compatível.',
+    reason: 'O A3 em token é uma opção se você prefere conectar uma mídia física ao computador.'
+  },
+  cloud: {
+    label: 'A3 em nuvem', badge: 'Nuvem', storage: 'Acesso pelo aplicativo do provedor', validity: '12 meses',
+    short: 'Autorize o uso pelo aplicativo do provedor em serviços e dispositivos compatíveis.',
+    reason: 'O A3 em nuvem é uma opção para quem quer autorizar o uso pelo aplicativo, em dispositivos compatíveis.'
+  }
+};
+
+const list = document.querySelector('#products');
+const status = document.querySelector('#catalog-status');
+const filters = [...document.querySelectorAll('[data-filter]')];
+const segmented = document.querySelector('[data-filters]');
+const segmentThumb = segmented.querySelector('.segment-thumb');
+let segmentMotion;
+const flow = document.querySelector('.flow');
+const content = document.querySelector('#flow-content');
+const menu = document.querySelector('#mobile-menu');
+const menuToggle = document.querySelector('.menu-toggle');
+const header = document.querySelector('.site-header');
+const scrollProgress = document.querySelector('.scroll-progress');
+const useCases = {
+  sign: ['Assine seus documentos', 'Use o e-CPF em plataformas de assinatura compatíveis.'],
+  invoice: ['Emita notas fiscais', 'Use o e-CNPJ quando o seu emissor fiscal exigir.'],
+  access: ['Acesse portais e serviços', 'Confira se o portal pede e-CPF ou e-CNPJ.']
+};
+const money = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' });
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+let selectedProfile = 'company';
+let state;
+let opener;
+let expandedTrigger;
+let returnY;
+let scrollFrame;
+
+function getProduct(profileKey, formatKey) {
+  const profile = productsByProfile[profileKey];
+  const format = formats[formatKey];
+  return { ...format, name: `${profile.label} ${format.label}`, audience: profile.audience,
+    uses: profile.uses, price: money.format(profile.prices[formatKey]) };
+}
+
+function moveSegmentThumb(profileKey, animate = true) {
+  const target = filters.find((filter) => filter.dataset.filter === profileKey);
+  if (!target || !target.offsetWidth) return;
+  const current = segmentThumb.getBoundingClientRect();
+  const track = segmented.getBoundingClientRect();
+  const fromX = current.left - track.left;
+  const fromWidth = current.width;
+  const toX = target.offsetLeft;
+  const toWidth = target.offsetWidth;
+  segmentMotion?.cancel();
+  segmentThumb.style.left = `${toX}px`;
+  segmentThumb.style.width = `${toWidth}px`;
+  segmented.classList.add('is-enhanced');
+  if (!animate || reducedMotion.matches || !segmentThumb.animate || fromWidth < 1 ||
+      (Math.abs(toX - fromX) < 1 && Math.abs(toWidth - fromWidth) < 1)) return;
+
+  // Stretch across both buttons, then briefly squash inside the destination.
+  const stretchX = Math.min(fromX, toX);
+  const stretchWidth = Math.max(fromX + fromWidth, toX + toWidth) - stretchX;
+  const squishWidth = toWidth * .87;
+  segmentMotion = segmentThumb.animate([
+    { left: `${fromX}px`, width: `${fromWidth}px`, offset: 0 },
+    { left: `${stretchX}px`, width: `${stretchWidth}px`, offset: .43 },
+    { left: `${toX + (toWidth - squishWidth) / 2}px`, width: `${squishWidth}px`, offset: .78 },
+    { left: `${toX}px`, width: `${toWidth}px`, offset: 1 }
+  ], { duration: 530, easing: 'cubic-bezier(.2,.72,.18,1)' });
+}
+
+function renderCatalog(profileKey, announce = true) {
+  selectedProfile = profileKey;
+  list.innerHTML = Object.keys(formats).map((key) => {
+    const product = getProduct(profileKey, key);
+    return `<div class="product-cell"><article class="product">
+      <div class="product-top"><span class="product-icon ${key}" aria-hidden="true"><i></i></span><span class="product-format">${product.badge}</span></div>
+      <h3>${product.name}</h3><p>${product.short}</p>
+      <div class="product-meta"><span class="product-price">${product.price}</span><span>· ${product.validity}</span></div>
+      <button type="button" class="button button-dark" data-product="${key}" aria-controls="painel-certificados" aria-expanded="false" aria-label="Ver detalhes de ${product.name}">Ver detalhes</button>
+    </article></div>`;
+  }).join('');
+  for (const filter of filters) filter.setAttribute('aria-pressed', String(filter.dataset.filter === profileKey));
+  moveSegmentThumb(profileKey, announce);
+  if (announce) {
+    status.textContent = `3 opções de ${productsByProfile[profileKey].label} disponíveis na demonstração.`;
+    observeCatalog();
+  }
+}
+
+function option(action, value, title, description) {
+  return `<button type="button" class="flow-option" data-action="${action}" data-value="${value}"><strong>${title}</strong><span>${description}</span></button>`;
+}
+
+function action(name, label, primary = true, value = '') {
+  return `<button type="button" class="button ${primary ? 'button-dark' : 'button-dark-outline'}" data-action="${name}" data-value="${value}">${label}</button>`;
+}
+
+function actions(...buttons) {
+  return `<div class="flow-actions">${buttons.join('')}</div>`;
+}
+
+function note(text) {
+  return `<p class="flow-note">${text}</p>`;
+}
+
+function orderRows(rows) {
+  return `<dl class="order-lines">${rows.map(([label, value]) => `<div><dt>${label}</dt><dd>${value}</dd></div>`).join('')}</dl>`;
+}
+
+function writeScreen(label, title, body) {
+  const opening = flow.hidden;
+  content.innerHTML = `<p class="eyebrow"><span></span>${label}</p><h2 id="flow-title">${title}</h2>${body}`;
+  flow.hidden = false;
+  const titleElement = content.querySelector('h2');
+  focusWithoutScroll(titleElement);
+  const titleTop = titleElement.getBoundingClientRect().top;
+  if (opening || titleTop < header.offsetHeight || titleTop > innerHeight * .7) moveTo(flow);
+  enter(content);
+}
+
+function renderGuide() {
+  if (!state.profile) {
+    writeScreen('Assistente de escolha', 'O que você precisa fazer?', `<div class="flow-options">
+      ${option('guide-profile', 'company', 'Usar em nome da minha empresa', 'Emitir documentos fiscais ou acessar serviços que pedem CNPJ.')}
+      ${option('guide-profile', 'person', 'Usar em meu próprio nome', 'Assinar documentos ou acessar sistemas que pedem CPF.')}
+      </div>${note('Antes de comprar, confirme com o seu sistema se ele exige certificado digital e quais modelos aceita.')}`);
+    return;
+  }
+  if (!state.format) {
+    writeScreen('Assistente de escolha', 'Como você prefere usar?', `<div class="flow-options">
+      ${option('guide-format', 'file', 'Em arquivo', 'Instalar em um ambiente compatível.')}
+      ${option('guide-format', 'token', 'Com token físico', 'Conectar uma mídia ao computador.')}
+      ${option('guide-format', 'cloud', 'Pela nuvem', 'Autorizar pelo aplicativo do provedor.')}
+      </div>${actions(action('guide-reset', 'Voltar', false))}`);
+    return;
+  }
+  const product = getProduct(state.profile, state.format);
+  writeScreen('Sugestão de certificado', product.name, `<p>${product.uses}</p><p>${product.reason}</p>
+    ${note('Sugestão inicial. Confira a compatibilidade e as exigências do seu sistema antes de escolher.')}
+    ${actions(action('buy-details', 'Ver detalhes'), action('guide-format-reset', 'Mudar formato', false))}`);
+}
+
+function renderRenewal() {
+  const label = 'Renovação demonstrativa';
+  if (!state.validity) {
+    writeScreen(label, 'Seu certificado ainda está válido?', `<div class="flow-options">
+      ${option('renew-status', 'valid', 'Sim, ainda está válido', 'Veja o que conferir para renovar antes do vencimento.')}
+      ${option('renew-status', 'expired', 'Não, já venceu', 'Veja como iniciar uma nova emissão.')}
+      </div>${note('Você pode testar a orientação sem informar CPF, CNPJ ou número do certificado.')}`);
+    return;
+  }
+  const valid = state.validity === 'valid';
+  writeScreen(label, valid ? 'Confira sua opção de renovação' : 'Verifique uma nova emissão',
+    `<p>${valid ? 'Confirme com o atendimento quais modalidades de renovação estão disponíveis para seu modelo. Ter um certificado válido pode facilitar o processo.' : 'Como o prazo já acabou, confira com o atendimento se será necessário validar sua identidade novamente e como agendar essa etapa.'}</p>
+    ${note('Na operação real, o canal de atendimento confirma a elegibilidade e orienta sobre os documentos necessários.')}
+    ${actions(action('catalog', 'Ver modelos disponíveis'), action('renew-reset', 'Voltar', false))}`);
+}
+
+function renderPurchase() {
+  const product = getProduct(state.profile, state.format);
+  if (state.stage === 'details') {
+    writeScreen('Detalhes do certificado', product.name, `<p>${product.uses} ${product.short}</p>
+      ${orderRows([['Titular', product.audience], ['Armazenamento', product.storage], ['Validade ilustrativa', product.validity], ['Preço demonstrativo', product.price]])}
+      ${actions(action('buy-validate', 'Escolher este certificado'), state.origin === 'guide' ? action('guide', 'Voltar à sugestão', false) : action('close', 'Voltar ao catálogo', false))}`);
+    return;
+  }
+  if (state.stage === 'validation') {
+    writeScreen('Pedido demonstrativo', 'Como prefere validar sua identidade?', `<p>Escolha uma modalidade para ver como ela aparece no resumo da compra.</p><div class="flow-options">
+      ${option('buy-review', 'remota', 'Validação remota', 'A equipe orienta o envio de documentos e o atendimento por vídeo, quando disponível.')}
+      ${option('buy-review', 'presencial', 'Validação presencial', 'A equipe orienta o agendamento em um ponto de atendimento.')}
+      </div>${note('As opções servem para a demonstração. A disponibilidade real é confirmada no atendimento.')}
+      ${actions(action('buy-details', 'Voltar', false))}`);
+    return;
+  }
+  if (state.stage === 'review') {
+    writeScreen('Pedido demonstrativo', 'Revise seu pedido', `${orderRows([
+      ['Certificado', product.name], ['Validade ilustrativa', product.validity], ['Validação escolhida', state.validation], ['Total demonstrativo', product.price]
+    ])}${note('Esta é uma simulação. Nenhum pagamento será solicitado e seus dados pessoais não serão coletados.')}
+    ${actions(action('buy-finish', 'Concluir simulação'), action('buy-validate', 'Alterar validação', false))}`);
+    return;
+  }
+  writeScreen('Demonstração', 'Simulação concluída', `<p>Você chegou ao fim da jornada demonstrativa de ${product.name}. Em uma compra real, a confirmação do pagamento vem antes da validação e da emissão.</p>
+    <ol class="review-list"><li>Receber as orientações da modalidade escolhida.</li><li>Validar a identidade do titular ou responsável.</li><li>Emitir e ativar o certificado.</li></ol>
+    ${actions(action('catalog', 'Voltar aos certificados'))}`);
+}
+
+function renderPartners() {
+  writeScreen('Parcerias', 'Revenda de certificados digitais', `<p>Um caminho para escritórios contábeis e empresas que querem oferecer certificados aos próprios clientes.</p>
+    <ol class="review-list"><li>Entender os modelos disponíveis para revenda.</li><li>Consultar as condições comerciais com a JCL.</li><li>Definir como encaminhar e acompanhar os pedidos.</li></ol>
+    ${note('No site comercial, esta etapa encaminha ao atendimento da JCL. Esta versão é uma demonstração do fluxo.')}
+    ${actions(action('close', 'Voltar ao site'))}`);
+}
+
+function closeMenu() {
+  menu.hidden = true;
+  menuToggle.setAttribute('aria-expanded', 'false');
+  menuToggle.setAttribute('aria-label', 'Abrir menu');
+}
+
+function openFlow(kind, trigger) {
+  expandedTrigger?.setAttribute('aria-expanded', 'false');
+  expandedTrigger = trigger;
+  trigger.setAttribute('aria-expanded', 'true');
+  returnY = scrollY;
+  opener = menu.contains(trigger) ? menuToggle : trigger;
+  closeMenu();
+  flow.hidden = true;
+  document.querySelector(`[data-flow-slot="${kind}"]`).append(flow);
+  if (kind === 'product') {
+    state = { profile: selectedProfile, format: trigger.dataset.product, stage: 'details', origin: 'catalog' };
+    renderPurchase();
+  } else {
+    state = kind === 'guide' ? { origin: 'guide' } : {};
+    if (kind === 'guide') renderGuide();
+    if (kind === 'renew') renderRenewal();
+    if (kind === 'partner') renderPartners();
+  }
+}
+
+function closeFlow(restoreFocus = true) {
+  const target = opener?.isConnected ? opener : filters.find((filter) => filter.dataset.filter === selectedProfile);
+  opener = null;
+  expandedTrigger?.setAttribute('aria-expanded', 'false');
+  expandedTrigger = undefined;
+  flow.hidden = true;
+  if (!restoreFocus || !target) return;
+  focusWithoutScroll(target);
+  if (header.contains(target)) {
+    scrollPage(returnY);
+  } else {
+    moveTo(target.closest('.product') ?? target);
+  }
+}
+
+const flowActions = {
+  catalog() {
+    closeFlow(false);
+    focusWithoutScroll(document.querySelector('#catalog-title'));
+    moveTo(document.querySelector('#certificados'));
+  },
+  guide: renderGuide,
+  'guide-profile'(value) { state.profile = value; renderGuide(); },
+  'guide-reset'() { state.profile = undefined; renderGuide(); },
+  'guide-format'(value) { state.format = value; renderGuide(); },
+  'guide-format-reset'() { state.format = undefined; renderGuide(); },
+  'renew-status'(value) { state.validity = value; renderRenewal(); },
+  'renew-reset'() { state.validity = undefined; renderRenewal(); },
+  'buy-details'() { state.stage = 'details'; renderPurchase(); },
+  'buy-validate'() { state.stage = 'validation'; renderPurchase(); },
+  'buy-review'(value) { state.validation = value; state.stage = 'review'; renderPurchase(); },
+  'buy-finish'() { state.stage = 'done'; renderPurchase(); }
+};
+
+renderCatalog(selectedProfile, false);
+if ('ResizeObserver' in window) {
+  const segmentResize = new ResizeObserver(() => moveSegmentThumb(selectedProfile, false));
+  segmentResize.observe(segmented);
+  for (const filter of filters) segmentResize.observe(filter);
+}
+addEventListener('resize', () => moveSegmentThumb(selectedProfile, false));
+reducedMotion.addEventListener('change', () => {
+  if (reducedMotion.matches) moveSegmentThumb(selectedProfile, false);
+});
+for (const trigger of document.querySelectorAll('[data-open]')) {
+  trigger.setAttribute('aria-controls', flow.id);
+  trigger.setAttribute('aria-expanded', 'false');
+}
+for (const filter of filters) filter.addEventListener('click', () => {
+  if (filter.dataset.filter !== selectedProfile) renderCatalog(filter.dataset.filter);
+});
+
+function focusWithoutScroll(element) {
+  if (element.tabIndex < 0 && !element.hasAttribute('tabindex')) element.setAttribute('tabindex', '-1');
+  element.focus({ preventScroll: true });
+}
+
+function cancelPageScroll() {
+  if (scrollFrame === undefined) return;
+  cancelAnimationFrame(scrollFrame);
+  scrollFrame = undefined;
+}
+
+function scrollPage(position) {
+  cancelPageScroll();
+  const start = scrollY;
+  const end = Math.max(0, Math.min(position, document.documentElement.scrollHeight - innerHeight));
+  const distance = end - start;
+  if (reducedMotion.matches || Math.abs(distance) < 3) {
+    window.scrollTo({ top: end, behavior: 'instant' });
+    return;
+  }
+
+  const duration = Math.max(380, Math.min(1040, 275 + Math.abs(distance) * .19));
+  const startedAt = performance.now();
+  const frame = (now) => {
+    const elapsed = Math.max(0, Math.min(1, (now - startedAt) / duration));
+    const eased = elapsed ** 2 * (3 - 2 * elapsed);
+    window.scrollTo({ top: start + distance * eased, behavior: 'instant' });
+    scrollFrame = elapsed < 1 ? requestAnimationFrame(frame) : undefined;
+  };
+  scrollFrame = requestAnimationFrame(frame);
+}
+
+function moveTo(target) {
+  const top = target === document.body ? 0 : scrollY + target.getBoundingClientRect().top - header.offsetHeight - 16;
+  scrollPage(top);
+}
+
+const pageScrollKeys = new Set(['ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', 'Home', 'End', ' ']);
+addEventListener('wheel', cancelPageScroll, { passive: true });
+addEventListener('pointerdown', cancelPageScroll, { passive: true });
+addEventListener('popstate', cancelPageScroll);
+
+document.addEventListener('click', (event) => {
+  const trigger = event.target.closest('[data-open], [data-product]');
+  if (trigger) {
+    openFlow(trigger.dataset.open ?? 'product', trigger);
+    return;
+  }
+  if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
+  const link = event.target.closest('a[href^="#"]');
+  if (!link) return;
+  const hash = link.getAttribute('href');
+  const target = document.getElementById(hash.slice(1));
+  if (!target) return;
+  closeMenu();
+  if (link.dataset.catalogProfile && link.dataset.catalogProfile !== selectedProfile) {
+    renderCatalog(link.dataset.catalogProfile);
+  }
+  if (location.hash !== hash) {
+    try { history.pushState(history.state, '', hash); } catch { return; }
+  }
+  event.preventDefault();
+  focusWithoutScroll(document.getElementById(target.getAttribute('aria-labelledby')) ?? target);
+  moveTo(target);
+});
+content.addEventListener('click', (event) => {
+  const trigger = event.target.closest('[data-action]');
+  if (!trigger) return;
+  if (trigger.dataset.action === 'close') closeFlow();
+  else flowActions[trigger.dataset.action](trigger.dataset.value);
+});
+flow.querySelector('.flow-close').addEventListener('click', () => closeFlow());
+
+menuToggle.addEventListener('click', () => {
+  if (!menu.hidden) { closeMenu(); return; }
+  menu.hidden = false;
+  menuToggle.setAttribute('aria-expanded', 'true');
+  menuToggle.setAttribute('aria-label', 'Fechar menu');
+});
+document.addEventListener('keydown', (event) => {
+  if (pageScrollKeys.has(event.key)) cancelPageScroll();
+  if (event.key !== 'Escape') return;
+  if (!menu.hidden) { closeMenu(); menuToggle.focus(); }
+  else if (!flow.hidden && flow.contains(document.activeElement)) closeFlow();
+});
+matchMedia('(max-width: 900px)').addEventListener('change', closeMenu);
+
+const finePointer = matchMedia('(hover: hover) and (pointer: fine)');
+const resetMagnets = [];
+for (const shell of document.querySelectorAll('[data-magnet]')) {
+  const shift = shell.querySelector('.magnet-shift');
+  const isNavigationLink = shell.dataset.magnet === 'nav';
+  let x = 0, y = 0, velocityX = 0, velocityY = 0, targetX = 0, targetY = 0, frame;
+  const settle = () => {
+    frame = undefined;
+    velocityX = (velocityX + (targetX - x) * .16) * .72;
+    velocityY = (velocityY + (targetY - y) * .16) * .72;
+    x += velocityX;
+    y += velocityY;
+    shift.style.setProperty('--magnet-x', `${x.toFixed(2)}px`);
+    shift.style.setProperty('--magnet-y', `${y.toFixed(2)}px`);
+    if (Math.abs(targetX - x) + Math.abs(targetY - y) + Math.abs(velocityX) + Math.abs(velocityY) > .07) {
+      frame = requestAnimationFrame(settle);
+    } else if (!targetX && !targetY) {
+      shift.style.removeProperty('--magnet-x');
+      shift.style.removeProperty('--magnet-y');
+    }
+  };
+  const wake = () => { if (frame === undefined) frame = requestAnimationFrame(settle); };
+  const aim = (event) => {
+    if (reducedMotion.matches || !finePointer.matches || event.pointerType !== 'mouse') return;
+    const rect = shell.getBoundingClientRect();
+    const maxX = isNavigationLink ? 4 : 9;
+    const maxY = isNavigationLink ? 3 : 7;
+    targetX = Math.max(-maxX, Math.min(maxX, (event.clientX - rect.left - rect.width / 2) / rect.width * maxX * 2));
+    targetY = Math.max(-maxY, Math.min(maxY, (event.clientY - rect.top - rect.height / 2) / rect.height * maxY * 2));
+    wake();
+  };
+  const release = () => { targetX = 0; targetY = 0; wake(); };
+  const reset = () => {
+    if (frame !== undefined) cancelAnimationFrame(frame);
+    frame = undefined;
+    x = y = velocityX = velocityY = targetX = targetY = 0;
+    shift.style.removeProperty('--magnet-x');
+    shift.style.removeProperty('--magnet-y');
+  };
+  shell.addEventListener('pointerenter', aim);
+  shell.addEventListener('pointermove', aim);
+  shell.addEventListener('pointerleave', release);
+  shell.addEventListener('pointercancel', release);
+  resetMagnets.push(reset);
+}
+document.addEventListener('visibilitychange', () => { if (document.hidden) resetMagnets.forEach((reset) => reset()); });
+finePointer.addEventListener('change', () => { if (!finePointer.matches) resetMagnets.forEach((reset) => reset()); });
+reducedMotion.addEventListener('change', () => { if (reducedMotion.matches) resetMagnets.forEach((reset) => reset()); });
+
+const animated = new Map();
+function enter(element, delay = 0) {
+  if (reducedMotion.matches) return;
+  if (!element.animate) {
+    element.style.setProperty('--enter-delay', `${delay}ms`);
+    element.classList.add('motion-enter');
+    return;
+  }
+  animated.get(element)?.cancel();
+  const motion = element.animate([{ opacity: .59, transform: 'translateY(18px)' },
+    { opacity: 1, transform: 'none' }], { duration: 575, delay, fill: 'backwards', easing: 'cubic-bezier(.18,.65,.24,1)' });
+  animated.set(element, motion);
+  motion.finished.catch(() => {}).finally(() => {
+    if (animated.get(element) === motion) animated.delete(element);
+  });
+}
+
+let revealTargets = [];
+const revealOffsets = new WeakMap();
+const revealProgress = new WeakMap();
+function updateScrollReveals() {
+  const start = innerHeight * .97;
+  const distance = Math.max(110, Math.min(220, innerHeight * .24));
+  const remaining = Math.max(0, document.documentElement.scrollHeight - innerHeight - scrollY);
+  const bottomClarity = 1 - clampUnit(remaining / Math.max(140, innerHeight * .2));
+  // Read geometry before writing transforms, so each section follows the scroll without feedback.
+  const states = revealTargets.map((element) => {
+    const offset = revealOffsets.get(element) ?? 0;
+    const top = element.getBoundingClientRect().top - offset;
+    let stagger = 0;
+    if (element.parentElement === list || element.parentElement?.classList.contains('entry-links')) {
+      for (let sibling = element.previousElementSibling; sibling?.offsetTop === element.offsetTop; sibling = sibling.previousElementSibling) {
+        stagger += 20;
+      }
+    }
+    const progress = element.contains(document.activeElement)
+      ? 1
+      : Math.max(clampUnit((start - top - stagger) / distance), bottomClarity);
+    return { element, step: Math.round(progress * 100) / 100 };
+  });
+  for (const { element, step } of states) {
+    if (reducedMotion.matches) {
+      element.classList.remove('scroll-reveal');
+      element.style.removeProperty('--reveal-blur');
+      element.style.removeProperty('--reveal-opacity');
+      element.style.removeProperty('--reveal-y');
+      revealOffsets.delete(element);
+      revealProgress.delete(element);
+      continue;
+    }
+    if (step >= 1) {
+      if (revealProgress.get(element) === step) continue;
+      element.classList.remove('scroll-reveal');
+      element.style.removeProperty('--reveal-blur');
+      element.style.removeProperty('--reveal-opacity');
+      element.style.removeProperty('--reveal-y');
+      revealOffsets.delete(element);
+      revealProgress.set(element, step);
+      continue;
+    }
+    if (revealProgress.get(element) === step) continue;
+    const offset = (1 - step) * 18;
+    element.style.setProperty('--reveal-y', `${offset.toFixed(2)}px`);
+    element.style.setProperty('--reveal-blur', `${((1 - step) * 5).toFixed(2)}px`);
+    element.style.setProperty('--reveal-opacity', String((.58 + step * .42).toFixed(3)));
+    element.classList.add('scroll-reveal');
+    revealOffsets.set(element, offset);
+    revealProgress.set(element, step);
+  }
+}
+
+function observeCatalog() {
+  revealTargets = [...document.querySelectorAll('[data-reveal]'), ...list.children];
+  updateScrollReveals();
+}
+
+const scenarioButtons = [...document.querySelectorAll('[data-scenario]')];
+const scenarioContent = document.querySelector('.scenario-content');
+function bounceScenario(button) {
+  for (const option of scenarioButtons) option.classList.remove('jelly-pop', 'jelly-left', 'jelly-right');
+  if (reducedMotion.matches) return;
+  // Restart the keyframes on every selection, including quick consecutive clicks.
+  void button.offsetWidth;
+  const index = scenarioButtons.indexOf(button);
+  button.classList.add('jelly-pop');
+  scenarioButtons[index - 1]?.classList.add('jelly-left');
+  scenarioButtons[index + 1]?.classList.add('jelly-right');
+}
+for (const button of scenarioButtons) {
+  button.addEventListener('click', () => {
+    if (button.getAttribute('aria-pressed') === 'true') return;
+    const mode = button.dataset.scenario;
+    const [title, description] = useCases[mode];
+    for (const option of scenarioButtons) option.setAttribute('aria-pressed', String(option === button));
+    bounceScenario(button);
+    scenarioContent.dataset.mode = mode;
+    scenarioContent.querySelector('strong').textContent = title;
+    scenarioContent.querySelector('p').textContent = description;
+    enter(scenarioContent);
+  });
+}
+
+const credentialScene = document.querySelector('.credential-scene');
+const cardArrival = credentialScene.querySelector('.card-arrival');
+const cardStage = credentialScene.querySelector('.card-stage');
+let cardFrame;
+let cardLastTime;
+let cardPhase = 0;
+let cardSpeed = 1;
+let cardHovered = false;
+let cardVisible = !('IntersectionObserver' in window);
+
+function setCardHovered(hovered) {
+  cardHovered = hovered && !reducedMotion.matches;
+  cardArrival.classList.toggle('is-hovered', cardHovered);
+}
+
+function stopCardMotion() {
+  if (cardFrame !== undefined) cancelAnimationFrame(cardFrame);
+  cardFrame = undefined;
+  cardLastTime = undefined;
+}
+
+function animateCard(time) {
+  cardFrame = undefined;
+  if (document.hidden || reducedMotion.matches || !cardVisible) {
+    stopCardMotion();
+    return;
+  }
+  const elapsed = cardLastTime === undefined ? 0 : Math.min((time - cardLastTime) / 1000, .05);
+  cardLastTime = time;
+  // Change speed without restarting the cycle, so entering/leaving never snaps the card.
+  const targetSpeed = cardHovered ? 2.6 : 1;
+  cardSpeed += (targetSpeed - cardSpeed) * (1 - Math.exp(-3.2 * elapsed));
+  cardPhase = (cardPhase + elapsed * cardSpeed * Math.PI * 2 / 9.5) % (Math.PI * 2);
+  const sway = Math.sin(cardPhase);
+  const tilt = Math.sin(cardPhase * 2);
+  // Bounded angles keep the front visible throughout the entire motion.
+  cardStage.style.setProperty('--card-pose', `translate3d(0, ${-sway * 7}px, 0) rotateX(${9 + tilt * 4}deg) rotateY(${-11 + sway * 8}deg) rotateZ(${-12 + tilt * 2.5}deg)`);
+  cardFrame = requestAnimationFrame(animateCard);
+}
+
+function syncCardMotion() {
+  if (document.hidden || reducedMotion.matches || !cardVisible) {
+    stopCardMotion();
+    setCardHovered(false);
+    if (reducedMotion.matches) {
+      cardStage.style.removeProperty('--card-pose');
+      cardPhase = 0;
+      cardSpeed = 1;
+    }
+    return;
+  }
+  if (cardFrame === undefined) cardFrame = requestAnimationFrame(animateCard);
+}
+
+// The untransformed wrapper keeps the hover area stable as the card floats.
+cardArrival.addEventListener('pointerenter', (event) => {
+  if (event.pointerType === 'mouse') setCardHovered(true);
+});
+cardArrival.addEventListener('pointerleave', () => setCardHovered(false));
+cardArrival.addEventListener('pointercancel', () => setCardHovered(false));
+if ('IntersectionObserver' in window) {
+  new IntersectionObserver(([entry]) => {
+    cardVisible = entry.isIntersecting;
+    syncCardMotion();
+  }).observe(credentialScene);
+}
+syncCardMotion();
+document.addEventListener('visibilitychange', () => {
+  syncCardMotion();
+  if (!document.hidden) requestScrollEffects();
+});
+reducedMotion.addEventListener('change', () => {
+  syncCardMotion();
+  cancelPageScroll();
+  if (reducedMotion.matches) for (const motion of animated.values()) motion.cancel();
+  requestScrollEffects();
+});
+
+observeCatalog();
+function fadeContent(element) {
+  if (reducedMotion.matches || document.hidden) return;
+  const delay = element.classList.contains('footer-note') ? 90 : 0;
+  if (!element.animate) {
+    element.style.setProperty('--fade-delay', `${delay}ms`);
+    element.classList.add('fade-once');
+    return;
+  }
+  const motion = element.animate([{ opacity: .25 }, { opacity: 1 }], {
+    duration: 620, delay, fill: 'backwards', easing: 'cubic-bezier(.2,.7,.25,1)'
+  });
+  animated.set(element, motion);
+  motion.finished.catch(() => {}).finally(() => {
+    if (animated.get(element) === motion) animated.delete(element);
+  });
+}
+const fadeTargets = document.querySelectorAll('[data-fade]');
+if ('IntersectionObserver' in window) {
+  const fadeObserver = new IntersectionObserver((entries) => {
+    for (const { target, isIntersecting } of entries) {
+      if (!isIntersecting) continue;
+      fadeObserver.unobserve(target);
+      fadeContent(target);
+    }
+  }, { threshold: .12 });
+  for (const target of fadeTargets) fadeObserver.observe(target);
+} else {
+  for (const target of fadeTargets) fadeContent(target);
+}
+const stepList = document.querySelector('.steps');
+const partnerOrbit = document.querySelector('.partner-orbit');
+const partnerSection = document.querySelector('#parcerias');
+const orbitScenes = [
+  { wrapper: credentialScene.querySelector('.credential-orbits'), angle: 0, rate: 7.5, visible: !('IntersectionObserver' in window) },
+  { wrapper: partnerOrbit, angle: 0, rate: -6.2, visible: !('IntersectionObserver' in window) }
+];
+for (const scene of orbitScenes) scene.spinner = scene.wrapper.querySelector('.orbit-spinner');
+let orbitFrame;
+let orbitLastTime;
+let orbitBoost = 0;
+let orbitImpulse = 0;
+let lastOrbitScrollY = scrollY;
+
+function stopOrbitMotion() {
+  if (orbitFrame !== undefined) cancelAnimationFrame(orbitFrame);
+  orbitFrame = undefined;
+  orbitLastTime = undefined;
+}
+
+function animateOrbits(time) {
+  orbitFrame = undefined;
+  if (document.hidden || reducedMotion.matches || !orbitScenes.some((scene) => scene.visible)) {
+    stopOrbitMotion();
+    return;
+  }
+  const elapsed = orbitLastTime === undefined ? 0 : Math.min((time - orbitLastTime) / 1000, .05);
+  orbitLastTime = time;
+  orbitImpulse *= Math.exp(-2.4 * elapsed);
+  orbitBoost += (orbitImpulse - orbitBoost) * (1 - Math.exp(-6 * elapsed));
+  const speed = 1 + orbitBoost;
+  for (const scene of orbitScenes) {
+    if (!scene.visible) continue;
+    scene.angle = (scene.angle + scene.rate * speed * elapsed) % 360;
+    scene.spinner.style.setProperty('--orbit-spin', `${scene.angle.toFixed(2)}deg`);
+  }
+  orbitFrame = requestAnimationFrame(animateOrbits);
+}
+
+function syncOrbitMotion() {
+  if (document.hidden || reducedMotion.matches || !orbitScenes.some((scene) => scene.visible)) {
+    stopOrbitMotion();
+    orbitBoost = orbitImpulse = 0;
+    if (reducedMotion.matches) {
+      for (const scene of orbitScenes) {
+        scene.angle = 0;
+        scene.spinner.style.removeProperty('--orbit-spin');
+      }
+    }
+    return;
+  }
+  if (orbitFrame === undefined) orbitFrame = requestAnimationFrame(animateOrbits);
+}
+
+if ('IntersectionObserver' in window) {
+  const orbitObserver = new IntersectionObserver((entries) => {
+    for (const entry of entries) {
+      const scene = orbitScenes.find((item) => item.wrapper === entry.target);
+      scene.visible = entry.isIntersecting;
+    }
+    syncOrbitMotion();
+  }, { threshold: .01 });
+  for (const scene of orbitScenes) orbitObserver.observe(scene.wrapper);
+}
+addEventListener('scroll', () => {
+  const distance = Math.abs(scrollY - lastOrbitScrollY);
+  lastOrbitScrollY = scrollY;
+  if (distance > 1 && !reducedMotion.matches && !document.hidden && orbitScenes.some((scene) => scene.visible)) {
+    orbitImpulse = Math.min(3.5, orbitImpulse + distance / 46);
+    syncOrbitMotion();
+  }
+}, { passive: true });
+document.addEventListener('visibilitychange', syncOrbitMotion);
+reducedMotion.addEventListener('change', syncOrbitMotion);
+syncOrbitMotion();
+const steps = [...stepList.querySelectorAll('li')];
+const previewStage = document.querySelector('.preview-stage');
+const previewSegments = [...document.querySelectorAll('.preview-meter i')];
+const primaryLinks = [...header.querySelectorAll('.navigation a')];
+const navigationSections = primaryLinks.map((link) => {
+  const hash = link.getAttribute('href');
+  return { section: document.getElementById(hash.slice(1)), links: [link, menu.querySelector(`a[href="${hash}"]`)] };
+});
+let currentStep = -1;
+let currentSection = -1;
+let sceneProgress;
+let partnerProgress;
+let effectsFrame;
+
+function clampUnit(value) {
+  return Math.max(0, Math.min(1, value));
+}
+
+// A lighter, scroll-linked interpretation of Scroll Float. The original heading
+// supplies its accessible name while the letter spans remain its visual layer.
+const floatHeadings = [...document.querySelectorAll('[data-scroll-float]')].map((heading) => {
+  const characters = [];
+  function splitText(parent) {
+    for (const node of [...parent.childNodes]) {
+      if (node.nodeType === Node.TEXT_NODE) {
+        const fragment = document.createDocumentFragment();
+        for (const part of node.textContent.match(/\s+|[^\s]+/gu) || []) {
+          if (/^\s+$/u.test(part)) {
+            fragment.append(document.createTextNode(part));
+            continue;
+          }
+          const word = document.createElement('span');
+          word.className = 'float-word';
+          for (const letter of Array.from(part)) {
+            const character = document.createElement('span');
+            character.className = 'float-char';
+            character.textContent = letter;
+            word.append(character);
+            characters.push(character);
+          }
+          fragment.append(word);
+        }
+        node.replaceWith(fragment);
+      } else if (node.nodeType === Node.ELEMENT_NODE && node.tagName !== 'BR') {
+        splitText(node);
+      }
+    }
+  }
+  splitText(heading);
+  return { heading, characters, lastStep: undefined };
+});
+
+function updateScrollFloat() {
+  const start = innerHeight * .88;
+  const travel = Math.max(220, innerHeight * .48);
+  for (const item of floatHeadings) {
+    if (reducedMotion.matches) {
+      if (item.lastStep !== undefined) {
+        for (const character of item.characters) {
+          character.style.removeProperty('transform');
+          character.style.removeProperty('opacity');
+          character.style.removeProperty('filter');
+        }
+        item.lastStep = undefined;
+      }
+      continue;
+    }
+    const top = item.heading.getBoundingClientRect().top;
+    const step = Math.round(clampUnit((start - top) / travel) * 120);
+    if (step === item.lastStep) continue;
+    item.lastStep = step;
+    const progress = step / 120;
+    for (const [index, character] of item.characters.entries()) {
+      const delayed = clampUnit((progress - index / item.characters.length * .22) / .78);
+      const eased = 1 - Math.pow(1 - delayed, 3);
+      const remaining = 1 - eased;
+      character.style.transform = `translateY(${(.38 * remaining).toFixed(3)}em) rotateX(${(-14 * remaining).toFixed(2)}deg)`;
+      character.style.opacity = String((.45 + .55 * eased).toFixed(3));
+      character.style.filter = `blur(${(1.8 * remaining).toFixed(2)}px)`;
+    }
+  }
+}
+
+function updateCredentialScene(progress) {
+  if (progress === sceneProgress) return;
+  sceneProgress = progress;
+  credentialScene.style.setProperty('--orbit-drift', `${progress * 52}deg`);
+  credentialScene.style.setProperty('--orbit-scale', String(1 - progress * .13));
+  credentialScene.style.setProperty('--card-drift', `${progress * 30}px`);
+}
+
+function updatePartnerOrbit(progress) {
+  if (progress === partnerProgress) return;
+  partnerProgress = progress;
+  partnerOrbit.style.setProperty('--partner-angle', `${-18 + progress * 75}deg`);
+  partnerOrbit.style.setProperty('--partner-scale', String(.87 + progress * .18));
+}
+
+function updateProcessStep(stepIndex) {
+  const index = Math.max(0, stepIndex);
+  if (index === currentStep) return;
+  currentStep = index;
+  for (const [stepIndex, step] of steps.entries()) {
+    step.classList.toggle('is-current', stepIndex === index);
+    previewSegments[stepIndex].classList.toggle('is-reached', stepIndex <= index);
+  }
+  previewStage.textContent = steps[index].dataset.stage;
+  enter(previewStage);
+}
+
+function updateNavigation(sectionIndex) {
+  if (sectionIndex === currentSection) return;
+  for (const link of navigationSections[currentSection]?.links ?? []) link.removeAttribute('aria-current');
+  for (const link of navigationSections[sectionIndex]?.links ?? []) link.setAttribute('aria-current', 'location');
+  currentSection = sectionIndex;
+}
+
+function updateScrollEffects() {
+  effectsFrame = undefined;
+  const top = scrollY;
+  const maxScroll = document.documentElement.scrollHeight - innerHeight;
+  const progress = maxScroll > 0 ? top / maxScroll : 0;
+  const readingLine = innerHeight * .66;
+  const stepBounds = stepList.getBoundingClientRect();
+  const stepIndex = steps.findLastIndex((step) => {
+    const bounds = step.getBoundingClientRect();
+    return bounds.top + bounds.height / 2 <= readingLine;
+  });
+  const navLine = header.offsetHeight + 48;
+  const sectionIndex = navigationSections.findLastIndex(({ section }) => section.getBoundingClientRect().top <= navLine);
+  const sceneMotion = !reducedMotion.matches;
+  const sceneShift = sceneMotion ? clampUnit(top / innerHeight) : 0;
+  const partnerBounds = partnerSection.getBoundingClientRect();
+  const partnerShift = sceneMotion
+    ? clampUnit((innerHeight - partnerBounds.top) / (innerHeight + partnerBounds.height))
+    : 0;
+  header.classList.toggle('scrolled', top > 18);
+  scrollProgress.style.transform = `scaleX(${clampUnit(progress)})`;
+  if (stepBounds.height > 0 && !reducedMotion.matches) {
+    stepList.style.setProperty('--process-progress', String(clampUnit((readingLine - stepBounds.top) / stepBounds.height)));
+  }
+  updateCredentialScene(sceneShift);
+  updatePartnerOrbit(partnerShift);
+  updateProcessStep(stepIndex);
+  updateNavigation(sectionIndex);
+  updateScrollReveals();
+  updateScrollFloat();
+}
+function requestScrollEffects() {
+  if (effectsFrame === undefined) effectsFrame = requestAnimationFrame(updateScrollEffects);
+}
+addEventListener('scroll', requestScrollEffects, { passive: true });
+addEventListener('resize', requestScrollEffects);
+reducedMotion.addEventListener('change', requestScrollEffects);
+document.addEventListener('focusin', requestScrollEffects);
+document.addEventListener('focusout', requestScrollEffects);
+if ('ResizeObserver' in window) new ResizeObserver(requestScrollEffects).observe(document.body);
+requestScrollEffects();
+
+function beginHeroEntrance() {
+  for (const [index, element] of [...document.querySelector('.hero-copy').children].entries()) {
+    if (element.id !== 'hero-title') enter(element, index * 48);
+  }
+  enter(credentialScene.querySelector('.card-arrival'), 110);
+}
+
+function runPreloader() {
+  const preloader = document.querySelector('#site-preloader');
+  if (!preloader || !document.documentElement.classList.contains('preloading')) {
+    beginHeroEntrance();
+    return;
+  }
+  const fill = preloader.querySelector('.preloader-fill');
+  const counter = preloader.querySelector('.preloader-percent');
+  const pageParts = [...document.querySelectorAll('.skip-link, .site-header, main, .site-footer')];
+  for (const element of pageParts) element.inert = true;
+
+  const started = window.jclPreloadStarted ?? performance.now();
+  const duration = 4500;
+  let loaded = document.readyState === 'complete';
+  let finished = false;
+  if (!loaded) addEventListener('load', () => { loaded = true; }, { once: true });
+
+  function setProgress(value) {
+    fill.style.width = `${value}%`;
+    counter.textContent = `${String(value).padStart(2, '0')}%`;
+  }
+  function finish() {
+    if (finished) return;
+    finished = true;
+    setProgress(100);
+    preloader.classList.add('is-exiting');
+    setTimeout(() => {
+      preloader.hidden = true;
+      document.documentElement.classList.remove('preloading');
+      for (const element of pageParts) element.inert = false;
+      beginHeroEntrance();
+    }, reducedMotion.matches ? 0 : 500);
+  }
+  function update() {
+    if (finished) return;
+    const elapsed = performance.now() - started;
+    const fraction = Math.min(1, elapsed / duration);
+    const progress = Math.min(loaded ? 99 : 93,
+      reducedMotion.matches ? Math.floor(fraction * 10) * 10 : Math.floor(fraction * 100));
+    setProgress(progress);
+    if (elapsed >= duration && (loaded || elapsed >= 7800)) {
+      finish();
+      return;
+    }
+    requestAnimationFrame(update);
+  }
+  requestAnimationFrame(update);
+}
+runPreloader();
+</script>
+</body>
+</html>
