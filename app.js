@@ -1,5 +1,3 @@
-//joaodaddy2//
-
 'use strict';
 
 const productsByProfile = {
